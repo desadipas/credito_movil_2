@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.nsilva.miapp1.EntregaDinero">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/LblMonto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto A Entregar:" />
+
+            <EditText
+                android:id="@+id/TxtMonto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="numberDecimal" />
+
+            <TextView
+                android:id="@+id/Lblnumoperacion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Numero de Operacion:" />
+
+            <EditText
+                android:id="@+id/Txtnumoperacion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/LblNota1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tener en Cuenta que para  Registrar un Deposito tiene que Tomar una foto al Voucher de la Operación Realizada"
+                android:textAlignment="center"
+                android:textColor="@android:color/holo_red_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/CmdTomarFoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="TomarFoto"
+                android:text="Tomar Foto a Voucher" />
+
+            <Button
+                android:id="@+id/cmdRegDep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="EnviarFoto"
+                android:text="REGISTRAR DEPOSITO" />
+
+            <TextView
+                android:id="@+id/LblEntrega"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sino alcanzó a Depositar el Dinero de Cobranza entregueselo a su Administrador Registrandola por esta Opcion antes de la entrega Fisica del Dinero"
+                android:textAlignment="center"
+                android:textColor="?android:attr/colorFocusedHighlight"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/cmdEntregaEfec"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RegistraEntregaEfectivo"
+                android:text="REGISTRAR ENTREGA DE EFECTIVO"
+                android:visibility="invisible" />
+        </LinearLayout>
+
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

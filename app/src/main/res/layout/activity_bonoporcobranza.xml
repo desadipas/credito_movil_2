@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".bonoporcobranza">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/textView206"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bono por Cobranza Diaria"
+                android:textAlignment="center"
+                android:textColor="#9C27B0"
+                android:textSize="18dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textView209"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Total de Cobranza del Interes del Mes:"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtmontocobranza"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:textColor="#3F51B5"
+                android:textSize="20dp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/lblprccomi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="% de Comisión:"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/txtporccomi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textColor="#3F51B5"
+                        android:textSize="16dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/lblmorafinmes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Mora de Fin de Mes:"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/txtmorafinmes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textColor="#3F51B5"
+                        android:textSize="16dp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/lblincremora"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Incremento de Mora:"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/txtincremora"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textColor="#3F51B5"
+                        android:textSize="16dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/lblmoractual"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Mora Actual:"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/txtmoractual"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textColor="#3F51B5"
+                        android:textSize="16dp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="90dp"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/lblsaldofinmes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Saldo fin de Mes:"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/txtsaldofinmes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textColor="#3F51B5"
+                        android:textSize="16dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/lblsaldohoy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Saldo Hoy:"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/txtsaldohoy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textColor="#3F51B5"
+                        android:textSize="16dp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="90dp"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/lblsaldovencfinmes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Saldo Venc fin de Mes:"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/txtsaldovencfinmes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textColor="#3F51B5"
+                        android:textSize="16dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/lblsaldovenchoy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Saldo Venc Hoy:"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:id="@+id/txtsaldovenchoy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textColor="#3F51B5"
+                        android:textSize="16dp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/textView211"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bono del Mes:"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtbonomes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:textColor="#3F51B5"
+                android:textSize="20dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textView213"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Lista de Cobranza Diaria"
+                android:textAlignment="center"
+                android:textColor="#E91E63" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/lstlistabonoxcob"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

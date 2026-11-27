@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.nsilva.miapp1.RegAprobacionAmpl">
+
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/textView42"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="DNI" />
+
+            <TextView
+                android:id="@+id/txtDNINomApe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="32962552" />
+
+            <TextView
+                android:id="@+id/textView44"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nombres y Apellidos" />
+
+            <TextView
+                android:id="@+id/txtNomApe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/textView46"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Asesor" />
+
+            <TextView
+                android:id="@+id/txtasesor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/textView25"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Comentario Verificador" />
+
+            <TextView
+                android:id="@+id/txtcomentario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/textView27"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Usuario Verificador" />
+
+            <TextView
+                android:id="@+id/txtusuverif"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/textView32"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fecha Verificacion" />
+
+            <TextView
+                android:id="@+id/txtfecverif"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/lblVecino1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Referencia Vecino 1" />
+
+            <TextView
+                android:id="@+id/txtrefvecino1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+
+            <TextView
+                android:id="@+id/lblVecino2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Referencia Vecino 2" />
+
+            <TextView
+                android:id="@+id/txtrefvecino2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+
+            <TextView
+                android:id="@+id/lblVecino3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Referencia Vecino 3" />
+
+            <TextView
+                android:id="@+id/txtrefvecino3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+
+            <Button
+                android:id="@+id/cmdverfoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LLamaVerFoto"
+                android:text="Ver Foto de Verificacion" />
+
+            <TextView
+                android:id="@+id/textView39"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dias Atraso:" />
+
+            <TextView
+                android:id="@+id/textlabVerCall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Resultado de Call Center:" />
+
+            <TextView
+                android:id="@+id/txtRespCall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="NO VERIFICADO" />
+
+
+
+
+            <TextView
+                android:id="@+id/txtdiasatraso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0" />
+
+            <TextView
+                android:id="@+id/textView29"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Prestamo Maximo" />
+
+            <TextView
+                android:id="@+id/txtpresmax"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/textView31"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cuotas Maxima" />
+
+            <TextView
+                android:id="@+id/txtCuotasMax"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/textView33"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tasa" />
+
+            <TextView
+                android:id="@+id/txttasa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/textView35"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Prestamo:" />
+
+            <EditText
+                android:id="@+id/txtprestamo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="textPersonName"
+                android:text="1000" />
+
+            <TextView
+                android:id="@+id/textView36"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cuotas" />
+
+            <EditText
+                android:id="@+id/txtcuotas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="textPersonName"
+                android:text="60" />
+
+            <Button
+                android:id="@+id/cmdcalcular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RecuperaCuotaSimulada2"
+                android:text="Calcular Cuota" />
+
+            <TextView
+                android:id="@+id/txtMontoCuota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/colorPrimaryDark"
+                android:textSize="18dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textView38"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Deuda Actual" />
+
+            <TextView
+                android:id="@+id/txtDeudaActual"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1256.00" />
+
+            <TextView
+                android:id="@+id/textView48"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto de Pago Promedio:" />
+
+            <TextView
+                android:id="@+id/txtMontoPagoProm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00" />
+
+            <TextView
+                android:id="@+id/textView40"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Neto a Desembolsar:"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/txtNetoDesemb"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@android:color/holo_red_dark"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/cmdDesem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RegistraAmliacion"
+                android:text="Aprobar Ampliacion" />
+        </LinearLayout>
+    </ScrollView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

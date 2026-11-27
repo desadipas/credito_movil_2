@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".DetalleSuperv">
+
+    <ScrollView
+        android:layout_width="376dp"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            tools:layout_editor_absoluteX="15dp"
+            tools:layout_editor_absoluteY="9dp">
+
+            <TextView
+                android:id="@+id/LblDoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Docoumento"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtDoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/CmdBuscar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RecuperaDataNegocio"
+                android:text="Buscar" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cliente:"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblCliente"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView"
+                android:textColor="@android:color/holo_purple"
+                android:textSize="18dp" />
+
+            <Button
+                android:id="@+id/CmdDetalle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaDetalleCredito"
+                android:text="Ver Detalle" />
+
+            <Button
+                android:id="@+id/CmdMapa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaRuta"
+                android:text="VER RUTA" />
+
+            <Button
+                android:id="@+id/cmdvermapa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaAMapa"
+                android:text="VER MAPA" />
+
+
+            <Button
+                android:id="@+id/cmdverfotos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaVerFotos"
+                android:text="VER FOTOS" />
+
+        </LinearLayout>
+    </ScrollView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

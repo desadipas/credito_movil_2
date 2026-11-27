@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".desembolsodeldiadetalle">
+
+    <ScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        tools:ignore="MissingConstraints">
+
+        <LinearLayout
+            android:layout_width="320dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            tools:layout_editor_absoluteX="8dp"
+            tools:layout_editor_absoluteY="8dp">
+
+            <Button
+                android:id="@+id/cmdruta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaRuta"
+                android:text="Ver Ruta" />
+
+            <Button
+                android:id="@+id/cmdubica"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaAMapa"
+                android:text="VER UBICACION" />
+
+            <Button
+                android:id="@+id/cmdfotos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaVerFotos"
+                android:text="Fotos" />
+
+            <Button
+                android:id="@+id/button20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Actualiza GPS Negocio" />
+
+            <TextView
+                android:id="@+id/label1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cliente :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+
+            <TextView
+                android:id="@+id/LblCliente"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp"
+                tools:text="Cliente" />
+
+            <TextView
+                android:id="@+id/label2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Movil 1 :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblMovil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Movil 1:"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Movil 2 :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblMovil2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Movil 2:"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Zona Cliente :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblZonaCli"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Zona Cliente :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Direc.Domicil. :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblDirecDom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dir.Domicilio :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label6"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Zona Negocio :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblZonaNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Zona Negocio :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label7"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Direc.Negocio / Trabajo :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblDirecNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dir.Negocio :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label8"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Referencia :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblRefencia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dir.Negocio :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label9"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Razon Social :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblRazonSocial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dir.Negocio :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Prestamo :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblPrestamo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Prestamo :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label11"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Codigo Credito :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblCodCred"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Codigo Credito :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label12"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Numero de Cuota :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblNumCuota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Num. Cuota :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label13"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto Cuota :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblMontoCuota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto Cuota:"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label14"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fecha Vencimiento :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+
+            <TextView
+                android:id="@+id/LblFecVenc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fecha Vencimiento :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label15"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Deuda Atrasada :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+
+            <TextView
+                android:id="@+id/LblDeudaAtrasada"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Deuda Atrasada :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+
+            <TextView
+                android:id="@+id/label18"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto para Cancelar Cuota :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+
+            <TextView
+                android:id="@+id/LblMontoCancelaCuota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto Cancela Cuota"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto para Cancelar Credito :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+
+            <TextView
+                android:id="@+id/LblMontoCancelaCredito"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto Cancela Cuota"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/label17"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dias de Atraso :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblDiasAtr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dias Atraso :"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/lbletpagomin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pago Minimo :"
+                android:textColor="@android:color/black"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblPagoMinimo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="16dp" />
+
+
+
+            <TextView
+                android:id="@+id/textView76"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Motivo de NO PAGO" />
+
+            <Spinner
+                android:id="@+id/spMotNOPago"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:dropDownWidth="match_parent" />
+
+            <Button
+                android:id="@+id/CmdMotNOPago"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="Pagar"
+                android:text="Registrar Resultado de Desembolso" />
+        </LinearLayout>
+
+
+    </ScrollView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

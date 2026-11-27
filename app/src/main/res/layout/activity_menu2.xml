@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.nsilva.miapp1.menu2"
+    android:padding="4dp">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/textView70"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Operaciones"
+                android:textColor="@android:color/holo_green_dark"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textAlignment="center"
+                tools:ignore="MissingConstraints" />
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/cmdcobranza"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/textView70"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="8dp"
+                        android:onClick="LlamaListaPagos"
+                        app:srcCompat="@mipmap/cobranza" />
+
+                    <TextView
+                        android:id="@+id/txtcobranza"
+                        android:layout_width="89dp"
+                        android:layout_height="19dp"
+                        android:layout_below="@+id/cmdcobranza"
+                        android:text="Cobranza"
+                        android:textAlignment="center" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <ImageButton
+                        android:id="@+id/cmdEntrDinero"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaEntregaDinero"
+                        app:srcCompat="@mipmap/entregadinero" />
+
+                    <TextView
+                        android:id="@+id/txtEntrDinero"
+                        android:layout_width="92dp"
+                        android:layout_height="37dp"
+                        android:text="Entrega de Dinero"
+                        android:textAlignment="center" />
+
+                </LinearLayout>
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <ImageButton
+                        android:id="@+id/cmdresumencob"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaResumenCobranza"
+                        app:srcCompat="@mipmap/resumencoba" />
+
+
+                    <TextView
+                        android:id="@+id/txtRescob"
+                        android:layout_width="93dp"
+                        android:layout_height="36dp"
+                        android:text="Resumen Cobranza"
+                        android:textAlignment="center" />
+
+                </LinearLayout>
+            </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <ImageButton
+                    android:id="@+id/cmdsms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaActualizarMovil"
+                    app:srcCompat="@mipmap/actualizarcelular" />
+
+                <TextView
+                    android:id="@+id/txtenviosms"
+                    android:layout_width="87dp"
+                    android:layout_height="40dp"
+                    android:text="Actualiza Movil"
+                    android:textAlignment="center" />
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <ImageButton
+                    android:id="@+id/cmdgesMora"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaGestionMora"
+                    app:srcCompat="@mipmap/gestionmora" />
+
+                <TextView
+                    android:id="@+id/txtGesMora"
+                    android:layout_width="83dp"
+                    android:layout_height="43dp"
+                    android:text="Gestion de Mora"
+                    android:textAlignment="center" />
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <ImageButton
+                    android:id="@+id/cmdgescarcas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaGestionCastigo"
+                    app:srcCompat="@mipmap/castigos" />
+
+                <TextView
+                    android:id="@+id/txtgescarcas"
+                    android:layout_width="95dp"
+                    android:layout_height="45dp"
+                    android:text="Gestion de Castigos"
+                    android:textAlignment="center" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <ImageButton
+                    android:id="@+id/cmdindicador"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaIndicadores"
+                    app:srcCompat="@mipmap/indicadores" />
+
+                <TextView
+                    android:id="@+id/txtindicador"
+                    android:layout_width="93dp"
+                    android:layout_height="20dp"
+                    android:text="Meta Diaria"
+                    android:textAlignment="center" />
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <ImageButton
+                    android:id="@+id/cmdActGPSNeg"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaActGPSNegocio"
+                    app:srcCompat="@mipmap/verifcliente" />
+
+                <TextView
+                    android:id="@+id/txtActGpsNeg"
+                    android:layout_width="88dp"
+                    android:layout_height="44dp"
+                    android:text="Act. GPS Negocio  "
+                    android:textAlignment="center" />
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <ImageButton
+                    android:id="@+id/cmdpagogrupal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LLamaPagoGrupal"
+                    app:srcCompat="@mipmap/grupo" />
+
+                <TextView
+                    android:layout_width="88dp"
+                    android:layout_height="44dp"
+                    android:text="Pago Grupal  "
+                    android:textAlignment="center" />
+            </LinearLayout>
+        </LinearLayout>
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <ImageButton
+                        android:id="@+id/cmdpagogrupallote"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LLamaPagoGrupalLote"
+                        app:srcCompat="@mipmap/grupo" />
+
+                    <TextView
+                        android:layout_width="88dp"
+                        android:layout_height="44dp"
+                        android:text="Pago Grupal Lote "
+                        android:textAlignment="center" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/cmdcancelados"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LLamaCreditosCancelados"
+                        app:srcCompat="@mipmap/marcado" />
+
+                    <TextView
+                        android:layout_width="88dp"
+                        android:layout_height="44dp"
+                        android:text="Créditos Cancelados"
+                        android:textAlignment="center" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+
+        </LinearLayout>
+    </ScrollView>
+
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

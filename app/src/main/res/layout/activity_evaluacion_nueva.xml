@@ -1,0 +1,991 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:padding="4dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".EvaluacionNueva">
+
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="MissingConstraints">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            tools:ignore="MissingConstraints"
+            tools:layout_editor_absoluteX="8dp"
+            tools:layout_editor_absoluteY="8dp">
+
+            <TextView
+                android:id="@+id/textView11"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Numero de Documento :"
+                android:textSize="16sp" />
+
+
+            <EditText
+                android:id="@+id/TxtDoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/cmdBuscar"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
+                android:onClick="RecuperaNegocio"
+                android:text="Editar Evaluacion"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/button7" />
+
+
+
+            <TextView
+                android:id="@+id/lblCLiente"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cliente :"
+                android:textSize="16sp" />
+
+
+            <TextView
+                android:id="@+id/LblRazSoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Razon Social :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtRazonSoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/LblDirDom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Direccion del Negocio :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtDirNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/LblRefNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Referencia como llegar al Negocio:"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/txtRef"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/textView145"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Departamento:" />
+
+            <Spinner
+                android:id="@+id/cbodep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textView149"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Provincia:" />
+
+            <Spinner
+                android:id="@+id/cboprov"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Distrito:"
+                android:textSize="16sp" />
+
+            <Spinner
+                android:id="@+id/cboDist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:dropDownWidth="match_parent" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Zona:"
+                android:textSize="16sp" />
+
+            <Spinner
+                android:id="@+id/cboZona"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:dropDownWidth="match_parent" />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Actividad Economica:"
+                android:textSize="16sp" />
+
+            <Spinner
+                android:id="@+id/cboActEcon"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:dropDownWidth="match_parent" />
+
+            <TextView
+                android:id="@+id/LblFecNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Años del Negocio :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtFecNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="date" />
+
+            <TextView
+                android:visibility="gone"
+                android:text="ACTIVOS DEL NEGOCIO"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+
+            <LinearLayout
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/txtefectivo"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:gravity="center"
+                    android:inputType="number" />
+
+                <TextView
+                    android:layout_width="250dp"
+                    android:layout_height="60dp"
+                    android:text="Efectivo:" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:visibility="gone"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <TextView
+                    android:text="Inventario:"
+                    android:layout_width="250dp"
+                    android:layout_height="80dp"/>
+
+                <EditText
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:id="@+id/txtinventario"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:visibility="gone"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <TextView
+                    android:text="Maquinaria y Equipos:"
+                    android:layout_width="250dp"
+                    android:layout_height="50dp"/>
+
+                <EditText
+                    android:gravity="center"
+                    android:id="@+id/txtmaqyequip"
+                    android:layout_width="match_parent"
+                    android:inputType="number"
+                    android:layout_height="50dp"/>
+            </LinearLayout>
+
+
+            <TextView
+                android:text="Ingresos y Gastos del Negocio"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:visibility="gone"
+                android:text="Monto Dia Bueno"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:visibility="gone"
+                android:id="@+id/txtmontobueno"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:inputType="number" />
+
+            <TextView
+                android:visibility="gone"
+                android:text="Numero de Dias Buenos en la semana"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:visibility="gone"
+                android:id="@+id/txtnumdiabueno"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+
+            <TextView
+                android:visibility="gone"
+                android:text="Monto Dia Normal"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:visibility="gone"
+                android:id="@+id/txtmontonormal"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+
+            <TextView
+                android:text="Otros Ingresos"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/txtotrosingresos"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+
+
+            <TextView
+                android:text="Comentarios Otros Ingreso:"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:maxLines="3"
+                android:id="@+id/txtcomentariosotrosingresos"
+                android:layout_width="match_parent"
+                android:inputType="text"
+                android:layout_height="60dp"/>
+
+            <TextView
+                android:text="Costos Operativos"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="Alquiler (Negocio)"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/txtalquiler"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+
+            <TextView
+                android:text="Agua, Luz, Telefono (Negocio)"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/txtservicios"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+
+            <TextView
+                android:text="Otros"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                tools:text="1000.00"
+                android:id="@+id/txtotros"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+
+            <!-- mdipas diciembre -->
+            <TextView
+                android:text="Transporte (Negocio)"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                tools:text="60.00"
+                android:id="@+id/etCostOpeTransporte"
+                android:layout_width="match_parent"
+                android:inputType="numberDecimal"
+                android:layout_height="60dp"/>
+            <!-- mdipas diciembre end -->
+
+
+            <TextView
+                android:text="Otros Fuentes de Ingreso"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:gravity="left"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Switch
+                    android:textColor="@color/colorPrimary"
+                    android:id="@+id/swtrabajoinformal"
+                    android:layout_marginTop="16dp"
+                    android:textStyle="bold"
+                    android:text="Trabaja con Informales?"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"/>
+
+                <LinearLayout
+                    android:visibility="gone"
+                    android:id="@+id/llynroinformales"
+                    android:layout_marginTop="5dp"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:text="Nro de Informales"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <EditText
+                        android:layout_height="60dp"
+                        android:id="@+id/txtnroinformales"
+                        tools:text="3"
+                        android:inputType="number"
+                        android:layout_width="match_parent"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:visibility="gone"
+                    android:id="@+id/llymontoinformales"
+                    android:layout_marginTop="5dp"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:text="Monto Total de Pago a Informales"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <EditText
+                        android:id="@+id/txtmontoinformales"
+                        tools:text="500.00"
+                        android:inputType="numberDecimal"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:text="Gastos Familiares"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="Numero de Hijos:"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/txthijos"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+
+            <TextView
+                android:text="Alimentación (diario):"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/txtalimentacion"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+
+            <TextView
+                android:text="Transporte (diario):"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/txttransportefam"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+
+            <TextView
+                android:text="Alquileres (mensual):"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/txtalquilerfam"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+
+            <TextView
+                android:text="Servicios (Luz,Agua,Celulares,Internet):"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/txtserviciosfam"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+
+            <!-- mdipas diciembre -->
+            <TextView
+                android:text="Otros Gastos:"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/etGasFamOtros"
+                android:layout_width="match_parent"
+                android:inputType="number"
+                android:layout_height="60dp"/>
+            <!-- mdipas diciembre end -->
+
+
+
+            <TextView
+                android:text="Comentarios de la Evaluación:"
+                android:textColor="@color/colorPrimary"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:maxLines="3"
+                android:id="@+id/txtcomentarios"
+                android:layout_width="match_parent"
+                android:inputType="text"
+                android:layout_height="60dp"/>
+
+
+
+            <TextView
+                android:text="Fotos del Negocio"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <Spinner
+                android:id="@+id/cbotipofoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/cmdtomarfoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="TomarFoto"
+                android:text="Seleccionar Foto" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/lsfotos"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+
+            <Button
+                android:id="@+id/GPS"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
+                android:onClick="GrabaDatosGeo"
+                android:text="Registra Geolocalización"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/button7" />
+
+            <TextView
+                android:text="Latitud:"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/lbllatitud"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="Longitud:"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/lbllongitud"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <Button
+                android:id="@+id/cmdgpsdomi"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
+                android:onClick="GrabaDatosGeoDomi"
+                android:text="Registra Geolocalización DOMI" />
+
+            <TextView
+                android:text="Latitud DOMI:"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/lbllatdomi"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="Longitud DOMI:"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/lbllongdomi"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <!-- mdipas diciembre -->
+            <LinearLayout
+                android:paddingBottom="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" >
+
+                <TextView
+                    android:text="EVALUCION NEGOCIO"
+                    android:textColor="@color/colorPrimary"
+                    android:gravity="center"
+                    android:textStyle="bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <Button
+                    android:id="@+id/btnAgregarRubro"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:text="➕ AGREGAR RUBRO"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/blue_cell"
+                    android:textColor="@color/black"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvRubros"
+                    tools:listitem="@layout/item_rubro"
+                    tools:itemCount="1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Utilidad Bruta Total :"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:enabled="false"
+                    android:id="@+id/etUtilidadBrutaTotal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ems="10"
+                    tools:text="4000.00"
+                    android:inputType="numberDecimal" />
+
+                <TextView
+                    android:visibility="gone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Otros Ingresos :"
+                    android:textSize="16sp" />
+                <EditText
+                    android:visibility="gone"
+                    android:id="@+id/etOtrosIngresos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ems="10"
+                    android:inputType="numberDecimal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Gastos del Negocio :"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:enabled="false"
+                    android:id="@+id/etGastosNegocio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ems="10"
+                    tools:text="5000.00"
+                    android:inputType="numberDecimal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Gastos Familiares :"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:enabled="false"
+                    android:id="@+id/etGastosFam"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ems="10"
+                    tools:text="5000.00"
+                    android:inputType="numberDecimal" />
+
+
+                <Button
+                    android:id="@+id/btnAgregarFinancieras"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:text="➕ AGREGAR FINANCIERAS"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/blue_cell"
+                    android:textColor="@color/black"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    tools:itemCount="1"
+                    tools:listitem="@layout/item_entidad_deuda"
+                    android:id="@+id/rvFinancieras"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Deudas Financieras :"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:enabled="false"
+                    android:id="@+id/etDeudasFin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ems="10"
+                    tools:text="6000.00"
+                    android:inputType="numberDecimal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Utilidad Neta Total:"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:enabled="false"
+                    android:id="@+id/etUtilidadNetaTotal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ems="10"
+                    tools:text="7000.00"
+                    android:inputType="numberDecimal" />
+
+                <TextView
+                    android:id="@+id/tvEndeudamiento"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Endeudamiento Máximo :"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:id="@+id/etEndeudamientoMax"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ems="10"
+                    android:enabled="false"
+                    android:inputType="numberDecimal"
+                    tools:text="8000.00" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" >
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Asumir"
+                        android:textSize="16sp" />
+
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2"
+                        android:orientation="vertical" >
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" >
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Cuota Diaria"
+                                android:inputType="text"
+                                android:maxLength="100" />
+
+                            <TextView
+                                android:id="@+id/tvAsumeCuotaDiaria"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:inputType="numberDecimal" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" >
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Semanal"
+                                android:inputType="text"
+                                android:maxLength="100" />
+
+                            <TextView
+                                android:id="@+id/tvAsumeSemanal"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:inputType="numberDecimal" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" >
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Catorcenal"
+                                android:inputType="text"
+                                android:maxLength="100" />
+
+                            <TextView
+                                android:id="@+id/tvAsumeCatorcenal"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:inputType="numberDecimal" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" >
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Mensual"
+                                android:inputType="text"
+                                android:maxLength="100" />
+
+                            <TextView
+                                android:id="@+id/tvAsumeMensual"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:inputType="numberDecimal" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+
+
+                </LinearLayout>
+
+            </LinearLayout>
+            <!-- mdipas diciembre end -->
+
+            <Button
+                android:id="@+id/cmdAceptar"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
+                android:onClick="GrabaDatos"
+                android:text="ACEPTAR"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/button7" />
+
+            <Button
+                android:id="@+id/cmdCancelar"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:onClick="Cancelar"
+                android:text="Cancelar"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/button7" />
+
+        </LinearLayout>
+    </ScrollView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

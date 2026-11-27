@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.nsilva.miapp1.Menu">
+
+    <ScrollView
+        android:layout_width="381dp"
+        android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginStart="8dp"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteY="0dp">
+
+
+        <Button
+            android:id="@+id/cmdchat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaChatClientes"
+            android:text="Chat Clientes" />
+
+        <Button
+            android:id="@+id/cmdProspectos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaProspectos"
+            android:text="Ver Prospectos" />
+
+        <Button
+            android:id="@+id/button9"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaSimulador"
+            android:text="Simulador" />
+
+
+        <Button
+            android:id="@+id/button15"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaPrecalificacion"
+            android:text="Pre Calificacion" />
+
+
+        <Button
+            android:id="@+id/button7"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaPersona"
+            android:text="Registro de Persona" />
+
+        <Button
+            android:id="@+id/button4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaNegocio"
+            android:text="Registrar Negocio" />
+
+        <Button
+            android:id="@+id/button5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaSubirFotos"
+            android:text="Subir Fotos" />
+
+        <Button
+            android:id="@+id/button6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaRegistrarSolicitud"
+            android:text="Solicitud de Credito" />
+
+        <Button
+            android:id="@+id/button8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaListaPagos"
+            android:text="Cobranza" />
+
+        <Button
+            android:id="@+id/button10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaVerificacionDom"
+            android:text="Verificacion" />
+
+        <Button
+            android:id="@+id/CmdActMovil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaActualizarMovil"
+            android:text="Actualizar Celular Para SMS Y Cuenta de Ahorros" />
+
+        <Button
+            android:id="@+id/button14"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaAmpliarCredito"
+            android:text="Ampliar Credito"
+            android:visibility="visible" />
+
+        <Button
+            android:id="@+id/CmdListaVerif"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaListaVerificacionDom"
+            android:text="Lista Verificacion" />
+
+        <Button
+            android:id="@+id/CmdGestionMora"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaGestionMora"
+            android:text="Gestion de Mora" />
+
+        <Button
+            android:id="@+id/button17"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaGestionCastigo"
+            android:text="Gestion Cartera Castigada" />
+
+        <Button
+            android:id="@+id/cmdCambioClave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaCambioClave"
+            android:text="Cambio de Clave" />
+
+        <Button
+            android:id="@+id/cmdentregadinero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaEntregaDinero"
+            android:text="Entrega de Dinero" />
+
+        <Button
+            android:id="@+id/cmdentregadinero2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaEntregaDineroAdmin"
+            android:text="Recibe Dinero Administrador" />
+
+
+        <Button
+            android:id="@+id/cmdindicadores"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaIndicadores"
+            android:text="Mis Indicadores" />
+
+        <Button
+            android:id="@+id/cmdaprobar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaAprobacionCredito"
+            android:text="Aprobar Credito" />
+
+        <Button
+            android:id="@+id/cmdaprobampl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaAprobarAmpliacion"
+            android:text="Aprobar Ampliacion" />
+
+        <Button
+            android:id="@+id/cmdDesembolsar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaBandejaDesembolsos"
+            android:text="Desembolsar Credito" />
+
+        <Button
+            android:id="@+id/cmdrealizarampl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaRealizaAmpliacion"
+            android:text="Desembolsar Ampliacion" />
+
+        <Button
+            android:id="@+id/button19"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaEfectivoParaDesembolso"
+            android:text="Entregar Dinero Para Desembolso" />
+
+        <Button
+            android:id="@+id/cmdresumencob"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaResumenCobranza"
+            android:text="Resumen de Cobranza" />
+
+        <Button
+            android:id="@+id/cmdamplialinea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaAmpliaLinea"
+            android:text="Ampliar Linea de Credito" />
+
+        <Button
+            android:id="@+id/cmdregexcepcion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaRegsitraExcepcion"
+            android:text="Registra Excepcion" />
+
+        <Button
+            android:id="@+id/cmdlistadosuperv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaListadoSupervisor"
+            android:text="Listado para Supervisor" />
+
+        <Button
+            android:id="@+id/button13"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaEnvioSMS"
+            android:text="Envio SMS"
+            android:visibility="invisible" />
+
+    </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

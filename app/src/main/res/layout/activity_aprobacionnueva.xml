@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="4dp"
+    tools:context=".aprobacionnueva">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/txttipocredito"
+            android:textStyle="bold"
+            android:textColor="@color/colorAccent"
+            android:textSize="18dp"
+            android:gravity="center"
+            android:text="AMPLIACION DE CREDITO"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <HorizontalScrollView
+            android:layout_marginTop="4dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    android:id="@+id/cmdcliente"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="CLIENTE"/>
+
+                <Button
+                    android:id="@+id/cmdfotos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="Fotos"/>
+
+
+                <Button
+                    android:id="@+id/cmdrecord"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="Record"/>
+
+                <Button
+                    android:visibility="gone"
+                    android:id="@+id/cmdsbs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="SBS"/>
+
+                <Button
+                    android:visibility="gone"
+                    android:id="@+id/cmdsbsdetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="SBS DETALLE"/>
+
+                <Button
+                    android:id="@+id/cmdaprobacion"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="Aprobación"/>
+
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_marginTop="4dp"
+            android:id="@+id/contenido"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+
+    </LinearLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

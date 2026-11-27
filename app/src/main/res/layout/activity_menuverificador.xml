@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".menuverificador"
+    android:padding="4dp">
+
+
+    <ImageButton
+        android:id="@+id/cmdDesCred"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView71"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:onClick="LlamaBandejaDesembolsos"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@mipmap/descred" />
+
+    <TextView
+        android:id="@+id/txtdescred"
+        android:layout_width="105dp"
+        android:layout_height="43dp"
+        android:layout_below="@+id/cmdDesCred"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:text="Desembolsar Prestamo"
+        android:textAlignment="center"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cmdDesCred" />
+
+    <ImageButton
+        android:id="@+id/cmdDesAmp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView71"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="12dp"
+        android:layout_toRightOf="@+id/txtdescred"
+        android:onClick="LlamaRealizaAmpliacion"
+        app:layout_constraintStart_toEndOf="@+id/txtdescred"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@mipmap/desampl" />
+
+    <TextView
+        android:id="@+id/txtdesamp"
+        android:layout_width="104dp"
+        android:layout_height="47dp"
+        android:layout_below="@+id/cmdDesAmp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/txtdescred"
+        android:text="  Desembolsar Ampliacion"
+        android:textAlignment="center"
+        app:layout_constraintStart_toEndOf="@+id/txtdescred"
+        app:layout_constraintTop_toBottomOf="@+id/cmdDesAmp" />
+
+    <ImageButton
+        android:id="@+id/cmdFirmaContrato"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView71"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/txtdesamp"
+        android:onClick="LlamaTomaFotoContrato"
+        app:layout_constraintStart_toEndOf="@+id/txtdesamp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@mipmap/subirfotos" />
+
+
+    <TextView
+        android:id="@+id/txtFirmaContr"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/cmdDesAmp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/txtdesamp"
+        android:text=" Firma Contrato"
+        app:layout_constraintStart_toEndOf="@+id/txtdesamp"
+        app:layout_constraintTop_toBottomOf="@+id/cmdFirmaContrato" />
+
+
+    <ImageButton
+        android:id="@+id/cmdbandejaporentregar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView71"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/txtdesamp"
+        android:onClick="LlamaListaDesembolsosDelDia"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtdesamp"
+        app:srcCompat="@mipmap/castigos" />
+
+
+    <TextView
+        android:id="@+id/txtBandejaporentregar"
+        android:layout_width="89dp"
+        android:layout_height="47dp"
+        android:layout_below="@+id/cmdDesAmp"
+        android:layout_marginStart="8dp"
+        android:layout_toRightOf="@+id/txtdesamp"
+        android:text="Desembolsos por Entregar"
+        android:textAlignment="center"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cmdbandejaporentregar" />
+
+    <ImageButton
+        android:id="@+id/cmdbandejasalida"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:onClick="Llamabandejasolsalida"
+        app:layout_constraintStart_toEndOf="@+id/cmdbandejaporentregar"
+        app:layout_constraintTop_toBottomOf="@+id/txtdesamp"
+        app:srcCompat="@mipmap/porsalir" />
+
+    <TextView
+        android:id="@+id/textView176"
+        android:layout_width="88dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:text="Bandeja de Salida"
+        android:textAlignment="center"
+        app:layout_constraintStart_toEndOf="@+id/txtBandejaporentregar"
+        app:layout_constraintTop_toBottomOf="@+id/cmdbandejasalida" />
+
+    <ImageButton
+        android:id="@+id/cmdbandejaenviados"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:onClick="Llamabandejasolenviados"
+        app:layout_constraintStart_toEndOf="@+id/cmdbandejasalida"
+        app:layout_constraintTop_toBottomOf="@+id/txtdesamp"
+        app:srcCompat="@mipmap/enviados" />
+
+    <TextView
+        android:id="@+id/textView177"
+        android:layout_width="89dp"
+        android:layout_height="41dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:text="Bandeja de Enviados"
+        android:textAlignment="center"
+        app:layout_constraintStart_toEndOf="@+id/textView176"
+        app:layout_constraintTop_toBottomOf="@+id/cmdbandejaenviados" />
+
+    <ImageButton
+        android:id="@+id/imageButton11"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:onClick="LlamaEntregaDineroAdmin"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtBandejaporentregar"
+        app:srcCompat="@mipmap/entregadinero" />
+
+    <TextView
+        android:id="@+id/textView221"
+        android:layout_width="94dp"
+        android:layout_height="21dp"
+        android:layout_marginStart="8dp"
+        android:text="Recibir Dinero"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageButton11" />
+
+    <ImageButton
+        android:id="@+id/imageButton12"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:onClick="LlamaEntregaDinero"
+        app:layout_constraintStart_toEndOf="@+id/imageButton11"
+        app:layout_constraintTop_toBottomOf="@+id/textView176"
+        app:srcCompat="@mipmap/banco" />
+
+    <TextView
+        android:id="@+id/textView222"
+        android:layout_width="88dp"
+        android:layout_height="37dp"
+        android:layout_marginStart="8dp"
+        android:text="Depositar Dinero"
+        app:layout_constraintStart_toEndOf="@+id/textView221"
+        app:layout_constraintTop_toBottomOf="@+id/imageButton12" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

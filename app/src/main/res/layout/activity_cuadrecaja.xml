@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".cuadrecaja">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/txtColaborador"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Colaborador" />
+
+
+            <TextView
+                android:id="@+id/textView50"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Saldo Inicial" />
+
+            <TextView
+                android:id="@+id/txtSaldoIni"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00" />
+
+            <TextView
+                android:id="@+id/textView54"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ingresos" />
+
+            <TextView
+                android:id="@+id/txtingresos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/textView57"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Egresos" />
+
+            <TextView
+                android:id="@+id/txtegresos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00" />
+
+            <TextView
+                android:id="@+id/textView59"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Saldo Final" />
+
+            <TextView
+                android:id="@+id/txtsaldofinal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00" />
+
+            <TextView
+                android:id="@+id/textView95"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dinero en Caja" />
+
+            <TextView
+                android:id="@+id/txtdineroCaja"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00" />
+
+
+            <TextView
+                android:id="@+id/textView90"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Diferencia" />
+
+            <TextView
+                android:id="@+id/txtdiferencia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00" />
+
+            <TextView
+                android:id="@+id/txtmsj"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="FALTANTE" />
+
+            <Button
+                android:id="@+id/cmdRegistrarSobFal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Registrar Sobrante o Faltante" />
+
+            <Button
+                android:id="@+id/cmdverdepositos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ver Depositos" />
+
+            <Button
+                android:id="@+id/cmdrecibirentregadinero"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Recibir Entrega de Dinero" />
+
+            <Button
+                android:id="@+id/cmdentregardineroparadesemb"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Entregar Dinero para Desembolso" />
+
+
+            <TextView
+                android:id="@+id/textView52"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Lista de Ingresos" />
+
+
+            <ListView
+                android:id="@+id/lstIngresos"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <TextView
+                android:id="@+id/textView58"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Lista de Egresos" />
+
+            <ListView
+                android:id="@+id/lstEgresos"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".solicitudempenio"
+    android:padding="4dp">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="MissingConstraints">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            tools:layout_editor_absoluteX="8dp"
+            tools:layout_editor_absoluteY="8dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Solicitud de Credito"
+                android:textAlignment="center"
+                android:textColor="@android:color/holo_blue_dark"
+                android:textSize="16dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Documento:"
+                android:textSize="16dp" />
+
+            <EditText
+                android:id="@+id/TxtDoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/CmdBuscarCli"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RecuperaDataSolCred"
+                android:text="Buscar Cliente" />
+
+            <Button
+                android:id="@+id/CmdNuevaBusqueda"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="NuevaBusqueda"
+                android:text="Nueva Busqueda" />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cliente:"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblCliente"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@android:color/holo_blue_light"
+                android:textSize="18dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto Maximo:"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblMontoMax"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:textColor="@android:color/holo_red_dark"
+                android:textSize="22dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Plazo Maximo :" />
+
+            <TextView
+                android:id="@+id/lblPlazoMax"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:textColor="@android:color/holo_red_dark"
+                android:textSize="22dp" />
+
+            <TextView
+                android:id="@+id/textView20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto de Prestamo:"
+                android:textSize="16dp" />
+
+            <EditText
+                android:id="@+id/TxtMontoPres"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Numero de Cuotas Mensuales:"
+                android:textSize="16dp" />
+
+            <EditText
+                android:id="@+id/TxtNumCuotas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number"
+                android:text="0" />
+
+            <Button
+                android:id="@+id/cmdcalcular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RecuperaCuotaSimulada"
+                android:text="Calcular Cuota" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto de Cuota:" />
+
+            <TextView
+                android:id="@+id/LblMontoCuota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:textColor="?attr/colorPrimaryDark"
+                android:textSize="24dp" />
+
+            <TextView
+                android:id="@+id/lblfecpago"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fecha de Pago:" />
+
+            <EditText
+                android:id="@+id/TxtFecPago"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="date" />
+
+
+            <CalendarView
+                android:id="@+id/calendarView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/cmdtomarfoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LLamaATasacion"
+                android:text="Tasacion" />
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/lstTasaciones"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <Button
+                android:id="@+id/CmdSolicitud"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RegistraSolCred"
+                android:text="Registrar Solicitud" />
+
+            <Button
+                android:id="@+id/cmdActualizaPersona"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaPersona"
+                android:text="Actualizar Datos Persona" />
+
+        </LinearLayout>
+    </ScrollView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

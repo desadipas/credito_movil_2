@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#021cc4</color>
+    <color name="colorAccent">#FF4081</color>
+    <color name="separatorLight">#AFAFAF</color>
+    <color name="colorError">#D91717</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="colorMensajeVerificacion">#E07C18</color>
+    <color name="colorButtonDefault">#808080</color>
+
+    <color name="blue_cell">#00B0F0</color>
+    <color name="yellow_total">#FFF200</color>
+    <color name="gray_header">#F2F2F2</color>
+
+    <color name="fila_destacada">#C8E6C9</color>
+    <color name="fila_normal">#FFFFFF</color>
+</resources>

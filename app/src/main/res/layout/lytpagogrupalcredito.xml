@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="170dp">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:text="Credito: "
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"/>
+            <TextView
+                android:textColor="@color/colorPrimary"
+                android:id="@+id/lblcredito"
+                android:text="123456"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="DNI: "
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"/>
+            <TextView
+                android:textColor="@color/colorPrimary"
+                android:id="@+id/lbldni"
+                android:text="12345678"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:text="Cliente: "
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"/>
+            <TextView
+                android:textColor="@color/colorPrimary"
+                android:id="@+id/lblcliente"
+                android:text="123456"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:text="Monto para Cancelar Cuota: "
+                android:layout_width="180dp"
+                android:layout_height="wrap_content"/>
+            <TextView
+                android:textColor="@color/colorPrimary"
+                android:id="@+id/lblmontocuota"
+                android:text="1,234.25"
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="Venc.: "
+                android:layout_width="50dp"
+                android:layout_height="wrap_content"/>
+            <TextView
+                android:textColor="@color/colorPrimary"
+                android:id="@+id/lblfecvenc"
+                android:text="01/01/2022"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:text="Cuotas Totales: "
+                android:layout_width="110dp"
+                android:layout_height="wrap_content"/>
+            <TextView
+                android:textColor="@color/colorPrimary"
+                android:id="@+id/lblcuotastotales"
+                android:text="90"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="Cuota Pendiente: "
+                android:layout_width="110dp"
+                android:layout_height="wrap_content"/>
+            <TextView
+                android:textColor="@color/colorPrimary"
+                android:id="@+id/lblcuotapendiente"
+                android:text="23"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:text="Monto a Pagar : "
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/txtmontopago"
+                android:layout_width="130dp"
+                android:layout_height="wrap_content"
+                android:inputType="number|numberDecimal"
+                android:text="1,234.56"
+                android:textAlignment="center"
+                android:textColor="@color/colorPrimary" />
+
+            <Button
+                android:id="@+id/cmdconfirmar"
+                android:text="Confirmar Pago"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <Button
+                android:id="@+id/cmdnopagar"
+                android:text="No Pagar"
+                android:layout_width="180dp"
+                android:layout_height="wrap_content"/>
+            <Button
+                android:id="@+id/cmdmodificar"
+                android:text="Modificar Pago"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

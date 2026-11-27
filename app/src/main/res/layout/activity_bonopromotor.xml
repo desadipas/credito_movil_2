@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".bonopromotor">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+        <TextView
+            android:textSize="16dp"
+            android:gravity="center"
+            android:textColor="@color/colorPrimary"
+            android:textStyle="bold"
+            android:text="Comision por Colocacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+
+        <TextView
+            android:layout_marginTop="16dp"
+            android:textSize="16dp"
+            android:gravity="center"
+            android:textColor="#717D7E"
+            android:text="Meta de Colocacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/txtmeta"
+            android:textSize="20dp"
+            android:gravity="center"
+            android:textColor="#D35400"
+            android:textStyle="bold"
+            android:text="0.00"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+
+        <TextView
+            android:layout_marginTop="16dp"
+            android:textSize="16dp"
+            android:gravity="center"
+            android:textColor="#717D7E"
+            android:text="Monto Desembolsado en el Mes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/txtdesembolso"
+            android:textSize="20dp"
+            android:gravity="center"
+            android:textColor="#7D3C98"
+            android:textStyle="bold"
+            android:text="0.00"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:layout_marginTop="16dp"
+            android:textSize="16dp"
+            android:gravity="center"
+            android:textColor="#717D7E"
+            android:text="Calculo de Comision "
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/txtcomision"
+            android:textSize="20dp"
+            android:gravity="center"
+            android:textColor="#1D8348"
+            android:textStyle="bold"
+            android:text="0.00"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_marginTop="8dp"
+            android:id="@+id/lstdesembolsos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

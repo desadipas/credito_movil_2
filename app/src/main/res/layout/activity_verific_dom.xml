@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.nsilva.miapp1.VerificDom"
+    android:padding="4dp">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginEnd="1dp"
+        android:layout_marginBottom="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="MissingConstraints">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            tools:layout_editor_absoluteX="15dp"
+            tools:layout_editor_absoluteY="9dp">
+
+            <TextView
+                android:id="@+id/LblDoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Docoumento"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtDoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/CmdBuscar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RecuperaDataNegocio"
+                android:text="Buscar" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cliente:"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/LblCliente"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView"
+                android:textColor="@android:color/holo_purple"
+                android:textSize="18dp" />
+
+            <TextView
+                android:id="@+id/lblDireccDom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/lblDirecNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/lblMovil1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView"
+                android:textColor="#3F51B5"
+                android:textSize="18dp" />
+
+            <TextView
+                android:id="@+id/lblMovil2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <TextView
+                android:id="@+id/LabelMontoUlt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto Ultimo Credito Vigente:"
+                android:textColor="#3F51B5"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/lblMontoUltCred"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/LabelDiasAtraso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dias Atraso Promedio Ultimo Credito:"
+                android:textColor="#3F51B5"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/lblDiasAtrasoPromedio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/LabelCategoriaCiente"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Categoria de Cliente:"
+                android:textColor="#3F51B5"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/lblCategoriaCiente"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/LabelCuotasPagadas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cuotas Pagadas:"
+                android:textColor="#3F51B5"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/lblcuotaspagadas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/LabelCuotasPendientes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cuotas Pendientes:"
+                android:textColor="#3F51B5"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/lblCuotasPendientes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/LabelCalificExterna"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Calificacion Externa:"
+                android:textColor="#3F51B5"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/lblCalificExterna"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="16sp" />
+
+
+            <TextView
+                android:id="@+id/LblComen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Comentario de Verificacion:"
+                android:textSize="16sp" />
+
+
+            <EditText
+                android:id="@+id/TxtComentario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="textMultiLine" />
+
+            <TextView
+                android:id="@+id/lblRefVec1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Referencias Vecino 1:" />
+
+            <EditText
+                android:id="@+id/txtRefVec1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/lblrefvec2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Referencias Vecino 2:" />
+
+            <EditText
+                android:id="@+id/txtRefVec2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/lblrefvec3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Referencias Vecino 3:" />
+
+            <EditText
+                android:id="@+id/txtRefVec3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+
+            <Button
+                android:id="@+id/cmdtomarfoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="SeleccionarGaleria"
+                android:text="Seleccionar Foto" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/lsfotos"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <Button
+                android:id="@+id/cmdRegistrar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="GrabaDatos"
+                android:text="Registrar Verificacion" />
+
+
+            <Button
+                android:id="@+id/CmdRutaDom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaRuta"
+                android:text="VER RUTA A DOMICILIO" />
+
+            <Button
+                android:id="@+id/CmdRutaNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaRutaNeg"
+                android:text="VER RUTA A NEGOCIO" />
+
+            <Button
+                android:id="@+id/cmdvermapa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaAMapa"
+                android:text="VER MAPA" />
+
+
+            <Button
+                android:id="@+id/cmdverfotos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LlamaVerFotos"
+                android:text="VER FOTOS" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

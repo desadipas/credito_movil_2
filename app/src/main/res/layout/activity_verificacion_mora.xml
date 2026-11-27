@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.nsilva.miapp1.VerificacionMora">
+
+
+    <ScrollView
+        android:layout_width="381dp"
+        android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/LblDNI"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="DNI:"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/TxtDoc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TextView"
+            android:textSize="16dp" />
+
+        <TextView
+            android:id="@+id/lblCliente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cliente" />
+
+        <TextView
+            android:id="@+id/TxtCliente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TextView"
+            android:textSize="16dp" />
+
+        <TextView
+            android:id="@+id/LblDias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dias Atraso" />
+
+        <TextView
+            android:id="@+id/TxtDiasAtraso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TextView"
+            android:textSize="16dp" />
+
+
+        <Button
+            android:id="@+id/CmdDetalle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaDetalleCredito"
+            android:text="Ver Detalle" />
+
+        <Button
+            android:id="@+id/CmdMapa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaRuta"
+            android:text="VER RUTA" />
+
+        <Button
+            android:id="@+id/cmdvermapa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaAMapa"
+            android:text="VER MAPA" />
+
+
+        <Button
+            android:id="@+id/cmdverfotos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="LlamaVerFotos"
+            android:text="VER FOTOS" />
+
+        <TextView
+            android:id="@+id/LblFecComp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Fecha de Compromiso:" />
+
+        <EditText
+            android:id="@+id/txtfeccomp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:hint="dd/mm/yyyy"
+            android:inputType="text" />
+
+        <TextView
+            android:id="@+id/lblMonto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Monto de Compromiso:" />
+
+        <EditText
+            android:id="@+id/txtMontoComp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:inputType="number" />
+
+        <TextView
+            android:id="@+id/lblcomet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Comentario:" />
+
+        <EditText
+            android:id="@+id/TxtComentario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:inputType="textMultiLine" />
+
+        <Button
+            android:id="@+id/cmdRegistrar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="RegistraGestionMora"
+            android:text="Registrar Compromiso" />
+
+        <Button
+            android:id="@+id/cmdCancelar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="Cancelar"
+            android:text="Cancelar" />
+
+    </LinearLayout>
+
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

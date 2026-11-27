@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.nsilva.miapp1">
+
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+
+    <supports-screens android:anyDensity="true" />
+
+    <uses-feature android:name="android.hardware.bluetooth_le" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="true" />
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        tools:ignore="GoogleAppIndexingWarning">
+        <activity android:name=".Consultaexperian2"></activity>
+        <activity
+            android:name=".Consultaexperian"
+            android:label="@string/title_activity_consultaexperian"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name=".BandejaCanceladosHoy" />
+        <activity android:name=".Bandejacredkeynua" />
+        <activity android:name=".CambiaTipoAmpliado" />
+        <activity
+            android:name=".ui.RegistroHuella"
+            android:screenOrientation="portrait" />
+        <activity android:name=".ui.BandejaConsultaVacaciones" />
+        <activity android:name=".ui.AprobacionVacaciones" />
+        <activity android:name=".ui.BandejaAprobacionVacaciones" />
+        <activity android:name=".ui.SolicitudVacaciones" />
+        <activity android:name=".ui.AbonarCreditoGrupo" />
+        <activity android:name=".ui.BandejaAbonarGrupal" />
+        <activity android:name=".ui.AsignarAsesorGrupo" />
+        <activity android:name=".ui.BandejaAsignarAsesorGrupo" />
+        <activity android:name=".ui.BandejaAprobacionGrupo" />
+        <activity android:name=".ui.AprobacionTasaPreferencial" />
+        <activity android:name=".ui.BandejaTasaPreferencial" />
+        <activity android:name=".ui.TasaPreferencial" />
+        <activity android:name=".ui.ConsultaBono" />
+        <activity android:name=".ui.ConsultaDocumento" />
+        <activity android:name=".ui.DetalleRespuestaTasacion" />
+        <activity android:name=".ui.BandejaTasacion" />
+        <activity android:name=".ui.verfoto" />
+        <activity android:name=".ui.Tasacion" />
+        <activity android:name=".ui.detallesolicitud" />
+        <activity android:name=".menuoperespeciales" />
+        <activity android:name=".menugerencia" />
+        <activity android:name=".Pagogrupalcabecera" />
+        <activity android:name=".PagoGrupal" />
+        <activity android:name=".score" />
+        <activity android:name=".cambiotasa" />
+        <activity android:name=".EvaluacionNueva" />
+        <activity android:name=".ActualizaCelularCliente" />
+        <activity android:name=".HabilitarCierreIMEI" />
+        <activity android:name=".actualizadirecciones" />
+        <activity android:name=".solcredpymeexcepcion" />
+        <activity android:name=".simuladorlibre" />
+        <activity android:name=".AvisoCredParalelo" />
+        <activity android:name=".precalifnew" />
+        <activity android:name=".menudiariosemanal" />
+        <activity android:name=".bonosupervisor" />
+        <activity android:name=".calldesembolsos" />
+        <activity android:name=".callaprobaciones" />
+        <activity android:name=".ubicaciongpsmostrar" />
+        <activity android:name=".aprobacionnueva" />
+        <activity android:name=".callverificaciones" />
+        <activity android:name=".bandejaverificacion" />
+        <activity android:name=".ubicaciongps" />
+        <activity android:name=".verificacioncliente" />
+        <activity android:name=".bonopromotor" />
+        <activity android:name=".bandejaampliaciones" />
+        <activity android:name=".bonoporcobranza" />
+        <activity android:name=".AbonaDesembolsador" />
+        <activity android:name=".registraasignaasesor" />
+        <activity android:name=".bandejaasignacionasesor" />
+        <activity android:name=".prospectoempenio" />
+        <activity android:name=".offDesembolsosesenviados" />
+        <activity android:name=".offDesembolsosSalida" />
+        <activity android:name=".offVerificacionesenviados" />
+        <activity android:name=".offVerificacionesSalida" />
+        <activity android:name=".offlineVerfotosVerif2" />
+        <activity android:name=".OfflineVerfotosVerif" />
+        <activity android:name=".offtasacionempenio" />
+        <activity android:name=".offsolicitudesenviados" />
+        <activity android:name=".offsolicitudessalida" />
+        <activity android:name=".menusolicitud" />
+        <activity android:name=".offClientesinactivos" />
+        <activity android:name=".solicitudempenio" />
+        <activity android:name=".sincronizando" />
+        <activity android:name=".offsolicitudcredito" />
+        <activity android:name=".offbandejapagosenviados" />
+        <activity android:name=".offbandejapagossalida" />
+        <activity
+            android:name=".offpagocredito2"
+            android:label="@string/title_activity_offpagocredito2"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name=".menupagos" />
+        <activity android:name=".offpagocredito" />
+        <activity android:name=".conclientekardex" />
+        <activity android:name=".consclientecalendario" />
+        <activity android:name=".consultacliente" />
+        <activity android:name=".desembolsodeldiadetalle" />
+        <activity android:name=".bandejadesembolsadosdeldia" />
+        <activity android:name=".menuverificador" />
+        <activity android:name=".recorcliente" />
+        <activity android:name=".bandejagrupalpagos" />
+        <activity android:name=".bandejadesembolsogrupal" />
+        <activity android:name=".bandejaaprobaciongrupalitems" />
+        <activity android:name=".bandejaaprobaciongrupal" />
+        <activity android:name=".grucomctainternadetalle" />
+        <activity android:name=".grucomcuentainterna" />
+        <activity android:name=".grupocompagosmonto" />
+        <activity android:name=".grupocomunalpagos" />
+        <activity android:name=".grucomsocio" />
+        <activity android:name=".GrupoComunalDetalle" />
+        <activity android:name=".gruposcomunales" />
+        <activity android:name=".listacuadrecaja" />
+        <activity android:name=".cuadrecaja" />
+        <activity android:name=".solcredpyme" />
+        <activity
+            android:name=".FotosTemporales"
+            android:screenOrientation="portrait" />
+        <activity android:name=".AnulaDesembolso" />
+        <activity android:name=".detalleDeuda" />
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation" />
+        <activity
+            android:name=".DisplayMessageActivity"
+            android:parentActivityName=".MainActivity">
+
+            <!-- The meta-data tag is required if you support API level 15 and lower -->
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".MainActivity" />
+        </activity>
+        <activity
+            android:name=".Login"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".Menu"
+            android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".PreCalificacion"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".PreCalificacionResultado"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Persona"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Negocio"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SubirProducto"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SubirProdDetalles"
+            android:screenOrientation="portrait" />
+        <activity android:name=".SubirFotos" />
+        <activity
+            android:name=".SolCred"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ListaPagos"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".PagoCredito"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".VerificDom"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Simulador"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ActualizaMovil"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".EnvioSMS"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SolicAmpliacion"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".menu2"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".menuadministrador"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".menumain"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".menusupervisor"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".menupromotor"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".negocio2"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".marcadoasistencia"
+            android:screenOrientation="portrait" />
+        <activity android:name=".DetalleCredito" />
+        <activity android:name=".Mapa" />
+        <activity android:name=".ListaVerificacion" />
+        <activity android:name=".VerFotos" />
+        <activity android:name=".ListaMora" />
+        <activity android:name=".VerificacionMora" />
+        <activity android:name=".CambioClave2" />
+        <activity android:name=".EntregaDinero" />
+        <activity android:name=".RegistraEntregaEfectivo" />
+        <activity android:name=".ListaCabeceraChat2" />
+        <activity android:name=".ChatCliente" />
+        <activity android:name=".prospectos" />
+        <activity android:name=".indicadores" />
+        <activity android:name=".ampliacion" />
+        <activity android:name=".registroampliacion" />
+        <activity android:name=".Aprobacion" />
+        <activity android:name=".DesembolsarAmpliacion" />
+        <activity android:name=".verfotoverificacion" />
+        <activity android:name=".AprobacionCredito" />
+        <activity android:name=".RegistraAprobacion" />
+        <activity android:name=".bandejadesembolso" />
+        <activity android:name=".efectivoparadesembolso" />
+        <activity android:name=".aprobarampliacion" />
+        <activity android:name=".RegAprobacionAmpl" />
+        <activity android:name=".resumencobranza" />
+        <activity android:name=".cambiolinea" />
+        <activity android:name=".registraexcepcion" />
+        <activity android:name=".verfotosprospeccion" />
+        <activity android:name=".ListadoSupervisor" />
+        <activity android:name=".DetalleSuperv" />
+        <activity android:name=".DemoPrint" />
+        <activity android:name=".MetadelDia" />
+        <activity android:name=".actualiza_gps_neg" />
+        <activity android:name=".fotofirmacontrato" />
+        <activity android:name=".EvaluacionConsumo" />
+        <activity android:name=".ui.bandejasolicitudes" />
+        <activity android:name=".verFotoRotate" />
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyDucfG9O-p2pVEhqfpXcSeH8zATbyO1tQM" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+    </application>
+
+</manifest>

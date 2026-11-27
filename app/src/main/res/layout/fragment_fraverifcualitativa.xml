@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".fragment.fraverifcualitativa">
+
+    <LinearLayout
+        android:layout_marginBottom="16dp"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <TextView
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#D35400"
+            android:gravity="center"
+            android:text="Información Cualitativa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <LinearLayout
+            android:layout_marginTop="8dp"
+            android:padding="4dp"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swcumpleantiguedad"
+
+                            android:textStyle="bold"
+                            android:text="Cumple con Antigüedad del negocio"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swpropietario"
+                            android:layout_marginTop="16dp"
+                            android:textStyle="bold"
+                            android:text="Es Propietario?"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swposeeempleados"
+                            android:layout_marginTop="16dp"
+                            android:textStyle="bold"
+                            android:text="Posee Empleados?"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/llycuantosempleados"
+                            android:layout_marginTop="5dp"
+                            android:orientation="vertical"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:textSize="16sp"
+                                android:text="Cuántos?"
+                                android:textStyle="bold"
+                                android:textColor="#85929E"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"/>
+
+                            <EditText
+                                android:maxLength="10"
+                                android:maxLines="1"
+                                android:id="@+id/txtcuantosempleados"
+                                tools:text="2"
+                                android:inputType="number"
+                                android:textColor="@color/colorPrimary"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swrotulovisible"
+                            android:layout_marginTop="16dp"
+                            android:textStyle="bold"
+                            android:text="Tiene Rotulo Visible?"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:id="@+id/swnegocioconinfraes"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="16dp"
+                            android:text="El negocio cuenta con infraestructura?"
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swcuentaconpermiso"
+                            android:layout_marginTop="16dp"
+                            android:textStyle="bold"
+                            android:text="Cuenta con permiso de operación?"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swobsafluenciaclientes"
+                            android:layout_marginTop="16dp"
+                            android:textStyle="bold"
+                            android:text="Observo Afluencia de Clientes?"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swubicacionfacil"
+                            android:layout_marginTop="16dp"
+                            android:textStyle="bold"
+                            android:text="Ubicación Fácil Acceso?"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swbuenasreferenciaszona"
+                            android:layout_marginTop="16dp"
+                            android:textStyle="bold"
+                            android:text="Tiene buenas referencias en la zona?"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swbuenactitud"
+                            android:layout_marginTop="16dp"
+                            android:textStyle="bold"
+                            android:text="Prospecto tiene buena actitud?"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swhorarioatencion"
+                            android:layout_marginTop="16dp"
+                            android:textStyle="bold"
+                            android:text="Tiene horario de atención?"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/llyhorarioatencion"
+                            android:layout_marginTop="10dp"
+                            android:orientation="vertical"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <LinearLayout
+                                android:layout_width="fill_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal" >
+
+                                <TextView
+                                    android:textStyle="bold"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="10"
+                                    android:text="Horario Inicio" />
+
+                                <Button
+                                    android:id="@+id/cmdhorainicio"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:minWidth="20dp"
+                                    android:background="@drawable/ic_date_range" />
+
+                            </LinearLayout>
+
+                            <EditText
+                                android:textColor="@color/colorPrimary"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/txthorarioinicio"
+                                android:enabled="false"
+                                android:inputType="time" />
+
+                            <LinearLayout
+                                android:layout_width="fill_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal" >
+
+                                <TextView
+                                    android:textStyle="bold"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="10"
+                                    android:text="Horario Inicio" />
+
+                                <Button
+                                    android:id="@+id/cmdhorafinal"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:minWidth="20dp"
+                                    android:background="@drawable/ic_date_range" />
+
+                            </LinearLayout>
+
+                            <EditText
+                                tools:text="00/88/8899"
+                                android:textColor="@color/colorPrimary"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/txthorariofin"
+                                android:enabled="false"
+                                android:inputType="time" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swalquilacasa"
+                            android:layout_marginTop="16dp"
+                            android:textStyle="bold"
+                            android:text="Alquila Casa?"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/llytiempoalquila"
+                            android:layout_marginTop="5dp"
+                            android:orientation="vertical"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:textSize="16sp"
+                                android:text="Tiempo (Años)?"
+                                android:textStyle="bold"
+                                android:textColor="#85929E"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"/>
+
+                            <EditText
+                                android:maxLength="200"
+                                android:maxLines="1"
+                                android:id="@+id/txttiempoalquila"
+                                tools:text="3"
+                                android:inputType="number"
+                                android:textColor="@color/colorPrimary"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Switch
+                            android:textColor="#85929E"
+                            android:textSize="16sp"
+                            android:id="@+id/swdependientes"
+                            android:layout_marginTop="16dp"
+                            android:textStyle="bold"
+                            android:text="Dependientes (numero de hijos)?"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/llycuantosdependientes"
+                            android:layout_marginTop="5dp"
+                            android:orientation="vertical"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:textSize="16sp"
+                                android:text="Cuántos?"
+                                android:textStyle="bold"
+                                android:textColor="#85929E"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"/>
+
+                            <EditText
+                                android:maxLength="200"
+                                android:maxLines="1"
+                                android:id="@+id/txtcuantosdependientes"
+                                tools:text="3"
+                                android:inputType="number"
+                                android:textColor="@color/colorPrimary"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_marginTop="16dp"
+                        android:textSize="16sp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lbl_nivel_delicuencia" />
+
+                    <Spinner
+                        android:padding="8dp"
+                        android:id="@+id/cboniveldelicuencia"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <LinearLayout
+                        android:id="@+id/llyregistro"
+                        android:layout_marginTop="20dp"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <Button
+                            android:textStyle="bold"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:textColor="#FFFFFF"
+                            android:id="@+id/cmdregistrarverificacion"
+                            android:background="#27AE60"
+                            android:layout_marginBottom="16dp"
+                            android:text="Registrar Resultado"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

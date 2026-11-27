@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.nsilva.miapp1.ActualizaMovil">
+
+
+    <ScrollView
+        android:layout_width="381dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            tools:layout_editor_absoluteX="15dp"
+            tools:layout_editor_absoluteY="9dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Actualiza Celular para Envio de SMS y Contactabilidad  y Cuenta de Ahorros"
+                android:textAlignment="center"
+                android:textColor="@android:color/holo_blue_dark"
+                android:textSize="20dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/LblDoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Docoumento"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtDoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <TextView
+                android:id="@+id/LblCliente"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="CLIENTE"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/CmdBuscar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RecuperaDataNegocio"
+                android:text="Buscar" />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Numero de Celular:" />
+
+            <EditText
+                android:id="@+id/TxtNumeroCel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <TextView
+                android:id="@+id/textView23"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Banco" />
+
+            <EditText
+                android:id="@+id/TxtBanco"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="textPersonName" />
+
+            <TextView
+                android:id="@+id/lblNumCta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Numero de Cuenta Ahorros del Cliente (NO terceras personas)" />
+
+            <EditText
+                android:id="@+id/txtNumCta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <Button
+                android:id="@+id/cmdact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="ActualizaMovil"
+                android:text="Actualizar Telefono y Cuenta" />
+
+
+
+            <Button
+                android:id="@+id/cmdEnviaSMS"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="EnviaSMSUltimoPago"
+                android:text="Envia SMS Ultimo Pago" />
+
+            <Button
+                android:id="@+id/CmdNueva"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="LimpiaPantalla"
+                android:text="Nueva Actualizacion" />
+
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

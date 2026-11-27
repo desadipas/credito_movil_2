@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.nsilva.miapp1.Negocio"
+    android:padding="4dp">
+
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="MissingConstraints">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            tools:ignore="MissingConstraints"
+            tools:layout_editor_absoluteX="8dp"
+            tools:layout_editor_absoluteY="8dp">
+
+            <TextView
+                android:id="@+id/textView11"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Numero de Documento :"
+                android:textSize="16sp" />
+
+
+            <EditText
+                android:id="@+id/TxtDoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/cmdBuscar"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
+                android:onClick="RecuperaNegocio"
+                android:text="Editar Evaluacion"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/button7" />
+
+            <TextView
+                android:id="@+id/lblCLiente"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cliente :"
+                android:textSize="16sp" />
+
+
+            <TextView
+                android:id="@+id/LblRazSoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Razon Social :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtRazonSoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/LblDirDom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Direccion del Negocio :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtDirNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/LblRefNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Referencia como llegar al Negocio:"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/txtRef"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/textView145"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Departamento:" />
+
+            <Spinner
+                android:id="@+id/cbodep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textView149"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Provincia:" />
+
+            <Spinner
+                android:id="@+id/cboprov"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Distrito:"
+                android:textSize="16sp" />
+
+            <Spinner
+                android:id="@+id/cboDist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:dropDownWidth="match_parent" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Zona:"
+                android:textSize="16sp" />
+
+            <Spinner
+                android:id="@+id/cboZona"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:dropDownWidth="match_parent" />
+
+
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Actividad Economica:"
+                android:textSize="16sp" />
+
+            <Spinner
+                android:id="@+id/cboActEcon"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:dropDownWidth="match_parent" />
+
+            <TextView
+                android:id="@+id/LblFecNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fecha Inicio Negocio :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtFecNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/LblNumTrab"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Numero de Trabajadores :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtNumTrab"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <TextView
+                android:id="@+id/LblGastosMenFam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Gastos Mensuales Familiares :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtGastoMenFam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="numberDecimal" />
+
+            <TextView
+                android:id="@+id/LblGastosMenNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto de Ventas Diarias"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtGastoMenNeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="numberDecimal" />
+
+            <Spinner
+                android:id="@+id/cbotipofoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/cmdtomarfoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="SeleccionarGaleria"
+                android:text="Seleccionar Foto" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/lsfotos"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <Button
+                android:id="@+id/cmdAceptar"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
+                android:onClick="GrabaDatos"
+                android:text="ACEPTAR"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/button7" />
+
+            <Button
+                android:id="@+id/cmdCancelar"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:onClick="Cancelar"
+                android:text="Cancelar"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/button7" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

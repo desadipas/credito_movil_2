@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".menusupervisor"
+    android:padding="4dp">
+
+    <TextView
+        android:id="@+id/textView70"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:text="Operaciones"
+        android:textColor="@android:color/holo_green_dark"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@+id/cmdEntregaDin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView70"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:onClick="LlamaEntregaDineroAdmin"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView70"
+        app:srcCompat="@mipmap/entregadinero" />
+
+    <TextView
+        android:id="@+id/txtprestamo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/cmdEntregaDin"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:text="Recibir Dinero"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cmdEntregaDin" />
+
+    <ImageButton
+        android:id="@+id/cmdListadoSuperv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView70"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/txtprestamo"
+        android:onClick="LlamaEntregaDinero"
+        app:layout_constraintStart_toEndOf="@+id/txtprestamo"
+        app:layout_constraintTop_toBottomOf="@+id/textView70"
+        app:srcCompat="@mipmap/banco" />
+
+    <TextView
+        android:id="@+id/txtlistadoSuperv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/cmdEntregaDin"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/txtprestamo"
+        android:text="Abonar Banco"
+        app:layout_constraintStart_toEndOf="@+id/txtprestamo"
+        app:layout_constraintTop_toBottomOf="@+id/cmdListadoSuperv" />
+
+
+    <ImageButton
+        android:id="@+id/cmdverif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView70"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:onClick="LlamaVerificacionDom"
+        app:layout_constraintStart_toEndOf="@+id/txtlistadoSuperv"
+        app:layout_constraintTop_toBottomOf="@+id/textView70"
+        app:srcCompat="@mipmap/registropersona" />
+
+    <TextView
+        android:id="@+id/txtverif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/cmdverif"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:text="Verificacion "
+        app:layout_constraintStart_toEndOf="@+id/txtlistadoSuperv"
+        app:layout_constraintTop_toBottomOf="@+id/cmdverif" />
+
+
+    <ImageButton
+        android:id="@+id/cmdbandverif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView70"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/txtverif"
+        android:onClick="LlamaListaVerificacionDom"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtprestamo"
+        app:srcCompat="@mipmap/regsolicitud" />
+
+    <TextView
+        android:id="@+id/txtbandverif"
+        android:layout_width="89dp"
+        android:layout_height="38dp"
+        android:layout_below="@+id/cmdbandverif"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/txtverif"
+        android:text="Bandeja de Verificacion"
+        android:textAlignment="center"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cmdbandverif" />
+
+    <ImageButton
+        android:id="@+id/cmdcuadrecaja"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="LlamaCuadreCaja"
+        android:visibility="invisible"
+        app:srcCompat="@mipmap/cuadrecaja"
+        tools:ignore="MissingConstraints" />
+
+    <TextView
+        android:id="@+id/txtcuadrecaja"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/cmdcuadrecaja"
+        android:text=" Cuadre de Caja"
+        android:visibility="invisible"
+        tools:ignore="MissingConstraints" />
+
+    <ImageButton
+        android:id="@+id/cmdbandejasalida"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:onClick="Llamabandejasolsalida"
+        app:layout_constraintStart_toEndOf="@+id/txtbandverif"
+        app:layout_constraintTop_toBottomOf="@+id/txtlistadoSuperv"
+        app:srcCompat="@mipmap/porsalir" />
+
+    <TextView
+        android:id="@+id/textView173"
+        android:layout_width="101dp"
+        android:layout_height="37dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:text="Bandeja de Salida"
+        android:textAlignment="center"
+        app:layout_constraintStart_toEndOf="@+id/txtbandverif"
+        app:layout_constraintTop_toBottomOf="@+id/cmdbandejasalida" />
+
+    <ImageButton
+        android:id="@+id/cmdbandejaenviados"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:onClick="Llamabandejasolenviados"
+        app:layout_constraintStart_toEndOf="@+id/cmdbandejasalida"
+        app:layout_constraintTop_toBottomOf="@+id/txtverif"
+        app:srcCompat="@mipmap/enviados" />
+
+    <TextView
+        android:id="@+id/textView175"
+        android:layout_width="84dp"
+        android:layout_height="39dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:text="Bandeja de Enviados"
+        android:textAlignment="center"
+        app:layout_constraintStart_toEndOf="@+id/textView173"
+        app:layout_constraintTop_toBottomOf="@+id/cmdbandejaenviados" />
+
+    <ImageButton
+        android:id="@+id/imageButton8"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:onClick="LlamaConsultaCliente"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView175"
+        app:srcCompat="@mipmap/indicadores" />
+
+    <TextView
+        android:id="@+id/textView217"
+        android:layout_width="91dp"
+        android:layout_height="37dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:text="Consulta Cliente"
+        android:textAlignment="center"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageButton8" />
+
+    <ImageButton
+        android:id="@+id/imageButton7"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:onClick="LlamaPrecalificacion"
+        app:layout_constraintStart_toEndOf="@+id/textView217"
+        app:layout_constraintTop_toBottomOf="@+id/textView175"
+        app:srcCompat="@mipmap/precalif" />
+
+    <TextView
+        android:id="@+id/textView200"
+        android:layout_width="97dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:text="Precalificacion"
+        app:layout_constraintStart_toEndOf="@+id/textView217"
+        app:layout_constraintTop_toBottomOf="@+id/imageButton7" />
+
+    <ImageButton
+        android:id="@+id/imageButton10"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:onClick="LlamaSimuladorNuevo"
+        app:layout_constraintStart_toEndOf="@+id/imageButton7"
+        app:layout_constraintTop_toBottomOf="@+id/textView175"
+        app:srcCompat="@mipmap/simulador" />
+
+    <TextView
+        android:id="@+id/textView219"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:text="Simulador"
+        app:layout_constraintStart_toEndOf="@+id/textView200"
+        app:layout_constraintTop_toBottomOf="@+id/imageButton10" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

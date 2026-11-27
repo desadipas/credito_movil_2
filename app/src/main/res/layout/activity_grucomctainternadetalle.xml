@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".grucomctainternadetalle">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/textView120"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Registro de Reunion"
+                android:textAlignment="center" />
+
+            <TextView
+                android:id="@+id/textView122"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Saldo en Banco" />
+
+            <EditText
+                android:id="@+id/txtsaldobanco"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="numberDecimal"
+                android:text="0.00" />
+
+            <TextView
+                android:id="@+id/textView124"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Saldo en Caja" />
+
+            <EditText
+                android:id="@+id/txtsaldocaja"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="numberDecimal"
+                android:text="0.00" />
+
+            <Button
+                android:id="@+id/cmdfotobanco"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Subir Foto Saldo Banco" />
+
+            <ImageView
+                android:id="@+id/imageView5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:srcCompat="@mipmap/desampl" />
+
+            <Button
+                android:id="@+id/cmdfotoresultado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Subir Foto de Estado Resultados" />
+
+            <ImageView
+                android:id="@+id/imageView6"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:srcCompat="@mipmap/supervisor" />
+
+            <Button
+                android:id="@+id/cmdfoto1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Subir Foto 1 de Reunion" />
+
+            <ImageView
+                android:id="@+id/imageView7"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:srcCompat="@mipmap/supervisor" />
+
+            <Button
+                android:id="@+id/cmdfoto2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Subir Foto 2 de Reunion" />
+
+            <ImageView
+                android:id="@+id/imageView8"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:srcCompat="@mipmap/supervisor" />
+
+            <Button
+                android:id="@+id/cmdfoto3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Subir Foto 3 de Reunion" />
+
+            <ImageView
+                android:id="@+id/imageView9"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:srcCompat="@mipmap/supervisor" />
+
+            <Button
+                android:id="@+id/cmdregistrardatos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="registrar datos de reunion" />
+
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

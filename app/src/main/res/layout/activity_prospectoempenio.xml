@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".prospectoempenio"
+    android:padding="4dp">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/textView179"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Prospecto de Empeño"
+                android:textAlignment="center"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/txtdoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="DNI"
+                android:inputType="number" />
+
+            <EditText
+                android:id="@+id/txtnomape"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="Nombres y Apellidos"
+                android:inputType="textPersonName" />
+
+            <EditText
+                android:id="@+id/txtmovil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="Celular"
+                android:inputType="number" />
+
+            <EditText
+                android:id="@+id/txtDirec"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="Direccion"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/txtrefer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="Referencia como Llegar"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/txtprestamo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="Monto de Prestamo"
+                android:inputType="number" />
+
+            <EditText
+                android:id="@+id/txtArticulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="Descripcion de Articulo a Empeñar"
+                android:inputType="text" />
+
+            <CheckBox
+                android:id="@+id/chkdelivery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cliente Desea que hagan la Tasacion en su casa"
+                android:textSize="18sp" />
+
+            <EditText
+                android:id="@+id/txthoravisita"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="Fecha y hora de visita"
+                android:inputType="text" />
+
+            <Button
+                android:id="@+id/cmdregistrar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RegistraProspeccion"
+                android:text="Registrar Prospeccion" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

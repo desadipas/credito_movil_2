@@ -1,0 +1,271 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nuevo Rubro"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:paddingBottom="8dp"/>
+
+    <EditText
+        android:id="@+id/etNombreRubro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre del rubro"/>
+
+    <TextView
+        style="@style/TextViewApp"
+        android:text="Venta diaria (Días normales)"/>
+
+    <EditText
+        style="@style/BlueEditableCell"
+        android:id="@+id/etVentaNormal"
+        android:hint="0"/>
+
+        <LinearLayout
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="Venta semanal DN" />
+            <TextView
+                android:id="@+id/tvVentaSemanalDN"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="Venta mensual DN" />
+            <TextView
+                android:id="@+id/tvVentaMensualDN"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="% Costo DN" />
+            <TextView
+                android:id="@+id/tvCostoPorcDN"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="Costo DN" />
+            <TextView
+                android:id="@+id/tvCostoDN"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+
+        </LinearLayout>
+
+        <TextView
+            style="@style/TextViewApp"
+            android:text="% Utilidad DN"/>
+        <EditText
+            android:id="@+id/etPorcUtilidadDN"
+            style="@style/BlueEditableCell"
+            android:hint="0"/>
+
+        <LinearLayout
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="10dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="Utilidad DN" />
+            <TextView
+                android:id="@+id/tvUtilidadDN"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+
+        </LinearLayout>
+
+
+    <TextView
+        style="@style/TextViewApp"
+        android:text="Venta diaria (Días buenos)"/>
+
+    <EditText
+        android:id="@+id/etVentaBueno"
+        style="@style/BlueEditableCell"
+        android:hint="0"/>
+
+
+        <LinearLayout
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="Venta semanal DB" />
+            <TextView
+                android:id="@+id/tvVentaSemanalDB"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="Venta mensual DB" />
+            <TextView
+                android:id="@+id/tvVentaMensualDB"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="% Costo DB" />
+            <TextView
+                android:id="@+id/tvCostoPorcDB"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="Costo DB" />
+            <TextView
+                android:id="@+id/tvCostoDB"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+
+        </LinearLayout>
+
+    <TextView
+        style="@style/TextViewApp"
+        android:text="% Utilidad DB"/>
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/etPorcUtilidadDB"
+        style="@style/BlueEditableCell"
+        android:hint="0"/>
+
+        <LinearLayout
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="Utilidad DB" />
+            <TextView
+                android:id="@+id/tvUtilidadDB"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:background="@color/yellow_total"
+            android:layout_marginTop="5dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                android:textColor="@color/black"
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="Total Ventas Mensual" />
+            <TextView
+                android:textColor="@color/black"
+                android:id="@+id/tvTotalVentasMensual"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:background="@color/yellow_total"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="10dp"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal" >
+            <TextView
+                android:textColor="@color/black"
+                style="@style/TextViewApp"
+                android:layout_weight="1"
+                android:text ="Total Utilidad Mensual" />
+            <TextView
+                android:textColor="@color/black"
+                android:id="@+id/tvTotalUtilidadMensual"
+                style="@style/TextViewApp"
+                android:layout_weight="2"/>
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+</ScrollView>

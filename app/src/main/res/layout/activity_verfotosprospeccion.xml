@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.nsilva.miapp1.verfotosprospeccion">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/textView64"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cliente Antiguo No Necita Fotos"
+                android:textAlignment="center"
+                android:textColor="@android:color/holo_green_dark"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/img1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:srcCompat="@android:drawable/ic_menu_camera" />
+
+            <ImageView
+                android:id="@+id/img2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:srcCompat="@android:drawable/ic_menu_camera" />
+
+            <ImageView
+                android:id="@+id/img3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:srcCompat="@android:drawable/ic_menu_camera" />
+
+            <TextView
+                android:id="@+id/txtMsj"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Escribir Porque No se le dió el Prestamo o Si Cumple las condiciones Escribir CONFORME"
+                android:textAlignment="center"
+                android:textColor="@android:color/background_dark"
+                android:textSize="18sp" />
+
+            <EditText
+                android:id="@+id/txtcoment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text|textMultiLine" />
+
+            <Button
+                android:id="@+id/cmdgestionar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="EjecutaRegistroOKProspeccion"
+                android:text="Cliente Aplica para Prestamo" />
+
+            <Button
+                android:id="@+id/cmddenegar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="EjecutaRegistroDenegadaProspeccion"
+                android:text="DENEGAR EL PRESTAMO" />
+
+            <Button
+                android:id="@+id/cmdcancelar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="Cancelar"
+                android:text="Cancelar" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

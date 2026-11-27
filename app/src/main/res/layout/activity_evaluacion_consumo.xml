@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".EvaluacionConsumo"
+    android:padding="4dp">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="MissingConstraints">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            tools:ignore="MissingConstraints"
+            tools:layout_editor_absoluteX="8dp"
+            tools:layout_editor_absoluteY="8dp">
+
+            <TextView
+                android:id="@+id/textView11"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Numero de Documento :"
+                android:textSize="16sp" />
+
+
+            <EditText
+                android:id="@+id/TxtDoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/cmdBuscar"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
+                android:onClick="RecuperaNegocio"
+                android:text="Buscar Evaluacion"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/button7" />
+
+            <TextView
+                android:id="@+id/lblCLiente"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cliente :"
+                android:textSize="16sp" />
+
+
+            <TextView
+                android:id="@+id/lblNomBanco"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nombre del Banco a Abonar el Prestamo"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/txtNomBanco"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/lblCtaBanco"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nro de Cuenta del Banco (Ser Titular de la Cuenta) :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/txtCtaBanco"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/lblNomConyuge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nombre del Conyuge:"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/txtNomConyuge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/lblDNIConyuge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="DNI Conyuge :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtDniConuyge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/LblNumDep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Numero de Dependientes:"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtNumDep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <TextView
+                android:id="@+id/lblTipoLaboral"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Es Dependiente o Independiente :"
+                android:textSize="16sp" />
+
+            <Spinner
+                android:id="@+id/cboTipoLab"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:dropDownWidth="match_parent" />
+
+
+            <TextView
+                android:id="@+id/LblNomEmpresa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nombre de la Empresa donde Trabaja :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtNomEmpresa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/lblTelefEmpresa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Telefono de la Empresa :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtTelefEmpresa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/lblDirecEmpresa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Direccion de la Empresa :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/TxtDirecEmpresa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/lblCargo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cargo que Desempeña en la Empresa :"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/txtCargo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/lblSueldo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sueldo Bruto que le paga la Empresa:"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/txtSueldo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number" />
+
+            <TextView
+                android:id="@+id/lblfechaIngreso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fecha de Ingreso a la Empresa:"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/txtFecIngrEmp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text" />
+
+
+            <Spinner
+                android:id="@+id/cbotipofoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/cmdtomarfoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="SeleccionarGaleria"
+                android:text="Seleccionar Fotos" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/lsfotos"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <Button
+                android:id="@+id/cmdAceptar"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
+                android:onClick="GrabaDatos"
+                android:text="ACEPTAR"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/button7" />
+
+            <Button
+                android:id="@+id/cmdCancelar"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:onClick="Cancelar"
+                android:text="Cancelar"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/button7" />
+
+
+        </LinearLayout>
+    </ScrollView>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

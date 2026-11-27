@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lblcredito"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Credito : 0-0"
+            android:textColor="@android:color/black" />
+
+        <TextView
+            android:id="@+id/lblcliente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cliente : "
+            android:textColor="@android:color/black" />
+
+        <TextView
+            android:id="@+id/lblDiasAtraso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dias Atraso : 0"
+            android:textColor="@android:color/black" />
+
+        <TextView
+            android:id="@+id/lblUltFecPago"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ultima fecha Pago :"
+            android:textColor="@android:color/black" />
+
+        <TextView
+            android:id="@+id/lblDiasNoPago"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dias de No Pago :"
+            android:textColor="@android:color/black" />
+
+        <TextView
+            android:id="@+id/lblprestamo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Prestamo :"
+            android:textColor="@android:color/black" />
+
+        <TextView
+            android:id="@+id/lblAsesor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Asesor:"
+            android:textColor="@android:color/holo_green_dark"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/lblSaldo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Saldo de Cartera:"
+            android:textColor="@android:color/black" />
+
+        <TextView
+            android:id="@+id/lblcuotaspend"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cuotas Pendientes :"
+            android:textColor="@android:color/black" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

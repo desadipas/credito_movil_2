@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="solVacaciones">
+        <item>APROBADO</item>
+        <item>ANULADO</item>
+    </string-array>
+</resources>

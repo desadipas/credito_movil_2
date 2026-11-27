@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".menupromotor"
+    android:padding="4dp">
+
+    <TextView
+        android:id="@+id/textView70"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:text="Venta de Productos"
+        android:textColor="@android:color/holo_green_dark"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@+id/cmdprecalif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView70"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:onClick="LlamaPrecalificacion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView70"
+        app:srcCompat="@mipmap/precalif" />
+
+    <TextView
+        android:id="@+id/txtprecalif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/cmdprecalif"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:text="Precalificacion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cmdprecalif" />
+
+    <ImageButton
+        android:id="@+id/cmdsolicitud"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView70"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/cmdprecalif"
+        android:onClick="LlamaSimulador"
+        app:layout_constraintStart_toEndOf="@+id/txtprecalif"
+        app:layout_constraintTop_toBottomOf="@+id/textView70"
+        app:srcCompat="@mipmap/simulador" />
+
+    <TextView
+        android:id="@+id/txtsimulador"
+        android:layout_width="90dp"
+        android:layout_height="17dp"
+        android:layout_below="@+id/cmdsolicitud"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/cmdprecalif"
+        android:text="Simulador "
+        android:textAlignment="center"
+        app:layout_constraintStart_toEndOf="@+id/txtprecalif"
+        app:layout_constraintTop_toBottomOf="@+id/cmdsolicitud" />
+
+
+    <ImageButton
+        android:id="@+id/cmdPrestamo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView70"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/cmdsolicitud"
+        android:onClick="LlamaRegistrarSolicitud"
+        app:layout_constraintStart_toEndOf="@+id/cmdsolicitud"
+        app:layout_constraintTop_toBottomOf="@+id/textView70"
+        app:srcCompat="@mipmap/tienda" />
+
+    <TextView
+        android:id="@+id/txtprestamo"
+        android:layout_width="86dp"
+        android:layout_height="17dp"
+        android:layout_below="@+id/cmdsolicitud"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/txtsimulador"
+        android:text="Prestamo"
+        android:textAlignment="center"
+        app:layout_constraintStart_toEndOf="@+id/txtsimulador"
+        app:layout_constraintTop_toBottomOf="@+id/cmdPrestamo" />
+
+    <ImageButton
+        android:id="@+id/cmdprospecto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView70"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:layout_toRightOf="@+id/txtprestamo"
+        android:onClick="LlamaProspectos"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtprecalif"
+        app:srcCompat="@mipmap/prospectos" />
+
+    <TextView
+        android:id="@+id/txtprospecto"
+        android:layout_width="93dp"
+        android:layout_height="22dp"
+        android:layout_below="@+id/cmdprospecto"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@+id/txtprestamo"
+        android:text="Prospectos"
+        android:textAlignment="center"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cmdprospecto" />
+
+    <ImageButton
+        android:id="@+id/cmdampliaciones"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/txtprecalif"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:onClick="LlamaRegistrarConsumo"
+        app:layout_constraintStart_toEndOf="@+id/cmdprospecto"
+        app:layout_constraintTop_toBottomOf="@+id/txtsimulador"
+        app:srcCompat="@mipmap/presconsumo" />
+
+
+    <TextView
+        android:id="@+id/txtpresConsumo"
+        android:layout_width="117dp"
+        android:layout_height="21dp"
+        android:layout_below="@+id/cmdampliaciones"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:text="Crédito Consumo"
+        android:textAlignment="center"
+        app:layout_constraintStart_toEndOf="@+id/txtprospecto"
+        app:layout_constraintTop_toBottomOf="@+id/cmdampliaciones" />
+
+    <ImageButton
+        android:id="@+id/cmdempenio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/txtprecalif"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:onClick="LlamaRegistrarEmepnio"
+        app:layout_constraintStart_toEndOf="@+id/cmdampliaciones"
+        app:layout_constraintTop_toBottomOf="@+id/txtprestamo"
+        app:srcCompat="@mipmap/electro" />
+
+    <TextView
+        android:id="@+id/txtemepnio"
+        android:layout_width="96dp"
+        android:layout_height="26dp"
+        android:layout_below="@+id/cmdampliaciones"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:text="Empeño"
+        android:textAlignment="center"
+        app:layout_constraintStart_toEndOf="@+id/txtpresConsumo"
+        app:layout_constraintTop_toBottomOf="@+id/cmdempenio" />
+
+    <ImageButton
+        android:id="@+id/imageButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:onClick="LlamaVentaInanctivos"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtprospecto"
+        app:srcCompat="@mipmap/ventainactivo" />
+
+    <TextView
+        android:id="@+id/textView163"
+        android:layout_width="89dp"
+        android:layout_height="39dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:text="Clientes Inactivos"
+        android:textAlignment="center"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageButton" />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

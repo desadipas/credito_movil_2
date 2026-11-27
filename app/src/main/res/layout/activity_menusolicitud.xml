@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".menusolicitud"
+    android:padding="4dp">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/textView70"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Solicitudes de Prestamo"
+                android:textColor="@android:color/holo_green_dark"
+                android:textAlignment="center"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/cmdsolicitud"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaRegistrarSolicitud"
+                        app:srcCompat="@mipmap/tienda" />
+
+                    <TextView
+                        android:id="@+id/txtsimulador"
+                        android:layout_width="99dp"
+                        android:layout_height="46dp"
+                        android:text="Prestamo Microempresa"
+                        android:textAlignment="center" />
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <ImageButton
+                        android:id="@+id/cmdampliaciones"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaAmpliaciones"
+                        app:srcCompat="@mipmap/prospectos" />
+
+                    <TextView
+                        android:id="@+id/txtpresConsumo"
+                        android:layout_width="90dp"
+                        android:layout_height="43dp"
+                        android:text="Bandeja de Ampliaciones"
+                        android:textAlignment="center" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <ImageButton
+                        android:id="@+id/cmdempenio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaRegistrarSemanal"
+                        app:srcCompat="@mipmap/semanal" />
+
+                    <TextView
+                        android:id="@+id/txtemepnio"
+                        android:layout_width="114dp"
+                        android:layout_height="46dp"
+                        android:text=" SEMANAL Negocio GRANDE"
+                        android:textAlignment="center" />
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <ImageButton
+                    android:id="@+id/imageButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaRegistrarCreditoParalelo"
+                    app:srcCompat="@mipmap/paralelo" />
+
+                <TextView
+                    android:id="@+id/textView163"
+                    android:layout_width="89dp"
+                    android:layout_height="39dp"
+                    android:text="Credito Paralelo"
+                    android:textAlignment="center" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <ImageButton
+                    android:id="@+id/cmdprecalif"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/textView70"
+                    android:onClick="LlamaPrecalificacion"
+                    app:srcCompat="@mipmap/precalif" />
+
+                <TextView
+                    android:id="@+id/txtprecalif"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/cmdprecalif"
+                    android:text="Precalificacion" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <ImageButton
+                    android:id="@+id/cmdsimulador"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaVentaInanctivos"
+                    app:srcCompat="@mipmap/ventainactivo" />
+
+                <TextView
+                    android:id="@+id/textView164"
+                    android:layout_width="87dp"
+                    android:layout_height="38dp"
+                    android:text="Clientes Inactivos"
+                    android:textAlignment="center" />
+
+            </LinearLayout>
+        </LinearLayout>
+
+            <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <ImageButton
+                    android:id="@+id/imageButton2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaRegistrarSemanalJunior"
+                    app:srcCompat="@mipmap/semanaljunior" />
+
+                <TextView
+                    android:id="@+id/textView165"
+                    android:layout_width="96dp"
+                    android:layout_height="37dp"
+                    android:text="Semanal Neg. PEQUEÑO"
+                    android:textAlignment="center" />
+
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <ImageButton
+                    android:id="@+id/imageButton3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaSimulador"
+                    app:srcCompat="@mipmap/simulador" />
+
+                <TextView
+                    android:id="@+id/textView166"
+                    android:layout_width="89dp"
+                    android:layout_height="40dp"
+                    android:text="Simulador"
+                    android:textAlignment="center" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <ImageButton
+                    android:id="@+id/cmdprospectoempnio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaBonoXColocacion"
+                    app:srcCompat="@mipmap/indicadores" />
+
+                <TextView
+                    android:id="@+id/textView180"
+                    android:layout_width="81dp"
+                    android:layout_height="45dp"
+                    android:text="Bono x Colocacion"
+                    android:textAlignment="center" />
+
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+            <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <ImageButton
+                    android:id="@+id/imageButton9"
+                    android:layout_width="wrap_content"
+                    android:layout_height="89dp"
+                    android:layout_marginStart="8dp"
+                    android:onClick="Llamabandejasolsalida"
+                    app:srcCompat="@mipmap/porsalir" />
+
+                <TextView
+                    android:id="@+id/textView218"
+                    android:layout_width="81dp"
+                    android:layout_height="42dp"
+                    android:text="Bandeja de Salida"
+                    android:textAlignment="center" />
+
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <ImageButton
+                    android:id="@+id/cmdcrediplus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaRegistrarCrediPlus"
+                    app:srcCompat="@mipmap/plus" />
+
+                <TextView
+                    android:gravity="center"
+                    android:id="@+id/textView220"
+                    android:layout_width="96dp"
+                    android:layout_height="23dp"
+                    android:text="CrediPlus" />
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <ImageButton
+                    android:id="@+id/cmdgrupos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="LlamaListaGrupos"
+                    app:srcCompat="@mipmap/grupo" />
+
+                <TextView
+                    android:layout_width="96dp"
+                    android:layout_height="23dp"
+                    android:gravity="center"
+                    android:text="Grupal" />
+            </LinearLayout>
+        </LinearLayout>
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/cmdsolicitudEx"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaSolicitudExcepcion"
+                        app:srcCompat="@mipmap/tienda" />
+
+                    <TextView
+                        android:id="@+id/txtsolexep"
+                        android:layout_width="99dp"
+                        android:layout_height="70dp"
+                        android:text="Préstamo Diario Renovacion"
+                        android:textAlignment="center" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/cmdsem1exep"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaRegistrarSemanalExcepcion"
+                        app:srcCompat="@mipmap/semanal" />
+
+                    <TextView
+                        android:id="@+id/txtsolsemexep1"
+                        android:layout_width="114dp"
+                        android:layout_height="60dp"
+                        android:text=" SEMANAL Negocio GRANDE Renovacion"
+                        android:textAlignment="center" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/cmdsemanalpeq"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaRegistrarSemanalPequenioExcepcion"
+                        app:srcCompat="@mipmap/semanaljunior" />
+
+                    <TextView
+                        android:id="@+id/txtsemanalpeq"
+                        android:layout_width="114dp"
+                        android:layout_height="60dp"
+                        android:text=" SEMANAL Negocio Pequeño Renovacion"
+                        android:textAlignment="center" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llyconsultaclientes"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/cmdconsultacredito"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaConsultaSolicitudes"
+                        app:srcCompat="@mipmap/gestionmora" />
+
+                    <TextView
+                        android:layout_width="99dp"
+                        android:layout_height="70dp"
+                        android:text="@string/lbl_consulta_solicitudes"
+                        android:textAlignment="center" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/cmdtasacion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaRegistrarCatorcenalPyme"
+                        app:srcCompat="@mipmap/electro" />
+
+                    <TextView
+                        android:layout_width="99dp"
+                        android:layout_height="70dp"
+                        android:text="Catorcenal Pyme"
+                        android:textAlignment="center" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/cmdBandejaTasacion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaRegistrarMiQuincena"
+                        app:srcCompat="@mipmap/electro" />
+
+                    <TextView
+                        android:layout_width="99dp"
+                        android:layout_height="70dp"
+                        android:text="Mi Quincena"
+                        android:textAlignment="center" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/lly"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/ibBono"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaConsultaBono"
+                        app:srcCompat="@mipmap/cobranza" />
+
+                    <TextView
+                        android:layout_width="99dp"
+                        android:layout_height="70dp"
+                        android:text="@string/lbl_consulta_bono"
+                        android:textAlignment="center" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/ibSolTasaPreferencial"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaTasaPreferencial"
+                        app:srcCompat="@mipmap/listasuperv" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Solicitud Tasa Preferencial" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/ibSolVacaciones"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaSolVaciones"
+                        app:srcCompat="@mipmap/marcado" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Solicitud de Vacaciones" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/ibConsultaVacaciones"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:onClick="LlamaConsultaVacaciones"
+                        app:srcCompat="@mipmap/marcado" />
+
+                    <TextView
+                        android:gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Consulta de Vacaciones" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.nsilva.miapp1.RegistraEntregaEfectivo">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/LblEntrega"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Digitar el usuario que entrega el dinero, el monto que entrega y hacer clic en el boton"
+                android:textAlignment="center"
+                android:textColor="?android:attr/colorFocusedHighlight"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/LblMonto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monto A Entregar:" />
+
+            <EditText
+                android:id="@+id/TxtMonto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="numberDecimal" />
+
+            <TextView
+                android:id="@+id/LblCobrador"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Usuario que Entrega el Dinero:" />
+
+            <Spinner
+                android:id="@+id/spCobrador"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:dropDownWidth="match_parent" />
+
+
+            <Button
+                android:id="@+id/cmdEntregaEfec"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RegistraEntregaEfectivoBoton"
+                android:text="REGISTRAR ENTREGA DE EFECTIVO" />
+        </LinearLayout>
+
+    </ScrollView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

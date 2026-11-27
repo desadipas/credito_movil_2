@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="4dp"
+    tools:context=".offtasacionempenio">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/textView167"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tasacion de Articulo"
+                android:textAlignment="center"
+                android:textColor="#009688"
+                android:textSize="18dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textView168"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Familia : "
+                />
+
+            <Spinner
+                android:id="@+id/cbofamilia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                />
+
+            <EditText
+                android:id="@+id/txtotrafam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text|textCapWords"
+                />
+
+            <TextView
+                android:id="@+id/textView169"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Marca : "
+            />
+
+            <Spinner
+                android:id="@+id/cbomarca"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+            />
+            <EditText
+                android:id="@+id/txtotramarca"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text|textCapWords"
+                />
+            <TextView
+                android:id="@+id/textView171"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Modelo : "
+            />
+
+            <Spinner
+                android:id="@+id/cbomodelo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+            />
+
+            <EditText
+                android:id="@+id/txtotromodelo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text|textCapWords"
+            />
+
+            <TextView
+                android:id="@+id/textView172"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Monto de Prestamo : "
+                android:textSize="16dp"
+            />
+
+            <EditText
+                android:id="@+id/txtprestamo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="number"
+                android:text="500"
+                android:textColor="#9C27B0"
+                android:textStyle="bold"
+                />
+
+            <TextView
+                android:id="@+id/textView174"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cuota Aproximada : "
+            />
+
+            <TextView
+                android:id="@+id/lblcuota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="559.00"
+                android:textColor="#2196F3"
+                android:textSize="18dp"
+                android:textStyle="bold"
+            />
+
+            <Button
+                android:id="@+id/cmdtomarfoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="TomarFoto"
+                android:text="Tomar Fotos"
+            />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/lstfotos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+            />
+
+            <Button
+                android:id="@+id/cmdaddsolicitud"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RegistraTasacion"
+                android:text="Agregar a Solicitud" />
+
+        </LinearLayout>
+    </ScrollView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

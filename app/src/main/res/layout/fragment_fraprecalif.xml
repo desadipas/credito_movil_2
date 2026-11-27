@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="4dp"
+    tools:context=".fragment.fraprecalif">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:textColor="@color/colorAccent"
+                    android:text="PRECALIFICACION DE CLIENTE"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+
+                <TextView
+                    android:gravity="center"
+                    android:id="@+id/txtcliente"
+                    android:text="Cliente"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:gravity="center"
+                    android:id="@+id/txtTipoBancarizado"
+                    android:text="Bancarizado"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+
+                <TextView
+                    android:gravity="center"
+                    android:id="@+id/txtCategoria"
+                    android:textStyle="bold"
+                    android:textSize="16dp"
+                    android:text="N0"
+                    android:textColor="@color/colorAccent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <LinearLayout
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/divider_shape"
+                    android:layout_marginBottom="4dp"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:textColor="@color/colorAccent"
+                    android:text="Resultado:"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtresultadoampliacion"
+                    android:textSize="12dp"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtresultadodiario"
+                    android:textSize="12dp"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtresultadocrediplus"
+                    android:textSize="12dp"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtresultadosemanal"
+                    android:textSize="12dp"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtresultadosemanaljunior"
+                    android:textSize="12dp"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtresultadoparalelo"
+                    android:textSize="12dp"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <LinearLayout
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/divider_shape"
+                    android:layout_marginBottom="4dp"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <LinearLayout
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+                    <TextView
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:text="CATEGORIAS :"/>
+
+                    <Spinner
+                        android:id="@+id/cbocategorias"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:padding="4dp"
+                        android:orientation="vertical"
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:textSize="8dp"
+                            android:text="PAGO DIARIO"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:id="@+id/txtaplicadiario"
+                            android:textColor="@color/colorAccent"
+                            android:gravity="center"
+                            android:textSize="8dp"
+                            android:text="SI APLICA"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <Switch
+                            android:id="@+id/swaplicadiario"
+                            android:textSize="7dp"
+                            android:checked="true"
+                            android:text="SIMULACION"
+                            android:textColor="@color/colorPrimary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:padding="4dp"
+                        android:orientation="vertical"
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:textSize="8dp"
+                            android:text="SEMANAL PEQUEÑO"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:id="@+id/txtaplicasempeq"
+                            android:textColor="@color/colorAccent"
+                            android:textSize="8dp"
+                            android:gravity="center"
+                            android:text="SI APLICA"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <Switch
+                            android:id="@+id/swaplicasempeq"
+                            android:textSize="7dp"
+                            android:text="SIMULACION"
+                            android:textColor="@color/colorPrimary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:padding="4dp"
+                        android:orientation="vertical"
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:textSize="8dp"
+                            android:text="CREDIPLUS"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:id="@+id/txtaplicacrediplus"
+                            android:textColor="@color/colorAccent"
+                            android:textSize="8dp"
+                            android:gravity="center"
+                            android:text="SI APLICA"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <Switch
+                            android:id="@+id/swaplicacrediplus"
+                            android:textSize="7dp"
+                            android:text="SIMULACION"
+                            android:textColor="@color/colorPrimary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:padding="4dp"
+                        android:orientation="vertical"
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:textSize="8dp"
+                            android:text="SEMANAL GRANDE"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:id="@+id/txtaplicasemgrande"
+                            android:textColor="@color/colorAccent"
+                            android:gravity="center"
+                            android:textSize="8dp"
+                            android:text="SI APLICA"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <Switch
+                            android:id="@+id/swaplicasemgrande"
+                            android:textSize="7dp"
+                            android:text="SIMULACION"
+                            android:textColor="@color/colorPrimary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:padding="4dp"
+                        android:orientation="vertical"
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:textSize="8dp"
+                            android:text="CREDITO PARALELO"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:id="@+id/txtaplicaparalelo"
+                            android:textColor="@color/colorAccent"
+                            android:gravity="center"
+                            android:textSize="8dp"
+                            android:text="SI APLICA"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <Switch
+                            android:id="@+id/swaplicaparalelo"
+                            android:textSize="7dp"
+                            android:text="SIMULACION"
+                            android:textColor="@color/colorPrimary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/divider_shape"
+                    android:layout_marginBottom="4dp"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:textColor="@color/colorPrimary"
+                    android:gravity="center"
+                    android:text="PRODUCTO"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtprod"
+                    android:textSize="18dp"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorAccent"
+                    android:gravity="center"
+                    android:text="DIARIO"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:textColor="@color/colorPrimary"
+                    android:gravity="center"
+                    android:text="PRESTAMO"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtprestamo"
+                    android:textSize="22dp"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorPrimary"
+                    android:gravity="center"
+                    android:text="1,500"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <SeekBar
+                    android:id="@+id/skprestamo"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:max="90"
+                    android:min="20"
+                    android:progress="20"
+                    android:thumb="@mipmap/thumb"/>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="200dp"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:id="@+id/txtprestamomin"
+                            android:gravity="left"
+                            android:text="500"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:id="@+id/txtprestamomax"
+                            android:gravity="right"
+                            android:text="2,500"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/divider_shape"
+                    android:layout_marginBottom="4dp"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+
+                <TextView
+                    android:textColor="@color/colorPrimary"
+                    android:gravity="center"
+                    android:text="CUOTAS"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtnumcuotas"
+                    android:textSize="22dp"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorPrimary"
+                    android:gravity="center"
+                    android:text="60"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <SeekBar
+                    android:id="@+id/sknumcuotas"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:max="90"
+                    android:min="20"
+                    android:progress="20"
+                    android:thumb="@mipmap/thumb"/>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="200dp"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:id="@+id/txtcuotasmin"
+                            android:gravity="left"
+                            android:text="20"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:id="@+id/txtcuotasmax"
+                            android:gravity="right"
+                            android:text="90"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/divider_shape"
+                    android:layout_marginBottom="4dp"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+
+                    <TextView
+                        android:textColor="@color/colorPrimary"
+                        android:gravity="center"
+                        android:text="CUOTA"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:id="@+id/txtmontocuota"
+                        android:textStyle="bold"
+                        android:textSize="22dp"
+                        android:textColor="@color/colorAccent"
+                        android:gravity="center"
+                        android:text="21.56"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                <LinearLayout
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/divider_shape"
+                    android:layout_marginBottom="4dp"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="70dp"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:text="TASA"
+                            android:textSize="12dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:id="@+id/txttasa"
+                            android:textSize="12dp"
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:text="16.30%"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="70dp"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:text="INTERES"
+                            android:textSize="14dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:id="@+id/txtinteres"
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:textSize="14dp"
+                            android:text="109.56"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="70dp"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:textSize="14dp"
+                            android:text="IGV"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:id="@+id/txtigv"
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:textSize="14dp"
+                            android:text="21.56"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="90dp"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:textSize="14dp"
+                            android:text="TOTAL DEUDA"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:id="@+id/txttotal"
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:textSize="12dp"
+                            android:text="2,561.56"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/divider_shape"
+                    android:layout_marginBottom="4dp"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/lstproductos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/divider_shape"
+                    android:layout_marginBottom="4dp"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+
+                <Button
+                    android:id="@+id/cmdloquiere"
+                    android:layout_gravity="center"
+                    android:layout_width="180dp"
+                    android:layout_height="wrap_content"
+                    android:background="#4CAF50"
+                    android:text="LO QUIERE"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/cmdnoloquiere"
+                    android:layout_marginTop="8dp"
+                    android:layout_gravity="center"
+                    android:layout_width="180dp"
+                    android:layout_height="wrap_content"
+                    android:background="#454545"
+                    android:text="NO LO QUIERE"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+    </ScrollView>
+</FrameLayout>

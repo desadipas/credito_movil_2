@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:padding="4dp"
+    android:layout_height="match_parent"
+    tools:context=".verificacioncliente">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:textStyle="bold"
+            android:textSize="16dp"
+            android:gravity="center"
+            android:text="Verificacion de Cliente"
+            android:textColor="@color/colorPrimary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <LinearLayout
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:text="DNI"
+                    android:textColor="#85929E"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtdni"
+                    android:text="32962552"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <Button
+                    android:layout_gravity="center"
+                    android:id="@+id/btn_consultaDoc"
+                    android:text="Consulta Documento"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:text="Nombres y Apellidos"
+                    android:textColor="#85929E"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtnombres"
+                    android:text=""
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:text="CELULAR (clic para llamar)"
+                    android:textColor="#85929E"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtcelular"
+                    android:textSize="18dp"
+                    android:text="32962552"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+                <TextView
+                    android:text="Usuario:"
+                    android:textColor="#85929E"
+                    android:layout_width="90dp"
+                    android:layout_height="wrap_content"/>
+                <TextView
+                    android:id="@+id/txtusuario"
+                    android:text=""
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="110dp"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:text="Credito:"
+                    android:textColor="#85929E"
+                    android:layout_width="70dp"
+                    android:layout_height="wrap_content"/>
+                <TextView
+                    android:id="@+id/txtcodcred"
+                    android:text=""
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+    <LinearLayout
+        android:layout_marginTop="5dp"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_weight="1"
+            android:text="Comentario CPD :"
+            android:textColor="#85929E"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:layout_marginEnd="5dp"
+            android:layout_weight="3.5"
+            android:id="@+id/txtcomentariocpd"
+            tools:text="AGREGAR MAS FOTOS DE LA MISMA SERIE Y ELIMINARLAS"
+            android:textColor="@color/colorMensajeVerificacion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"/>
+
+
+    </LinearLayout>
+
+
+        <HorizontalScrollView
+            android:layout_marginTop="4dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    android:id="@+id/cmdfotos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="FOTOS"/>
+
+                <Button
+                    android:id="@+id/cmdnegocio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="NEGOCIO"/>
+
+
+                <Button
+                    android:id="@+id/btnDatosNegocio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="DATOS NEGOCIO"/>
+
+                <Button
+                    android:id="@+id/cmddomicilio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="DOMICILIO"/>
+
+
+                <Button
+                    android:id="@+id/cmdrecord"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="RECORD"/>
+
+                <Button
+                    android:visibility="gone"
+                    android:id="@+id/cmdsbs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="SBS"/>
+
+                <Button
+                    android:visibility="gone"
+                    android:id="@+id/cmdsbsdetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="SBS DETALLE"/>
+
+
+                <Button
+                    android:id="@+id/cmdverificacion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="@string/cmdVerificacion"/>
+
+                <Button
+                    android:id="@+id/cmdreferencias"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="@string/cmdReferencias"/>
+
+                <Button
+                    android:id="@+id/cmdconclusion"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="CONCLUSION"/>
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_marginTop="4dp"
+            android:id="@+id/contenido"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+
+        </LinearLayout>
+
+
+
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -260,18 +260,18 @@
                 android:textSize="18dp" />
 
             <Button
-                android:id="@+id/CmdSolicitud"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:onClick="RegistraSolCred"
-                android:text="Registrar Solicitud" />
-
-            <Button
                 android:id="@+id/cmdActualizaPersona"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:onClick="LlamaPersona"
                 android:text="Actualizar Datos Persona" />
+
+            <Button
+                android:id="@+id/CmdSolicitud"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="RegistraSolCred"
+                android:text="Registrar Solicitud" />
 
             <Button
                 android:id="@+id/cmdactualizaeval"

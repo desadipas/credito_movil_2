@@ -111,6 +111,8 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
     public String sCodEval;
     public String vDoc;
     public boolean bDatosTemporales=false;
+    // true cuando se abre desde aprobacionnueva: solo se muestran los datos, sin editar ni grabar
+    public boolean bSoloLectura=false;
     public LocationManager locationManager;
     public Double Latitud;
     public Double Longitud;
@@ -132,6 +134,7 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
 
     TextView TxtDoc;
     TextView lblCLiente;
+    TextView lblFechaEval;
     TextView lbllatitud;
     TextView lbllongitud;
     TextView lbllatdomi;
@@ -285,6 +288,7 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
     }
 
     public void RecuperaNegocio(View v){
+        if (bSoloLectura) return;
         //RecuperaDatoCliente();
         HabilitaPantalla(true);
         EditText txtData = (EditText)findViewById(R.id.TxtDoc);
@@ -408,8 +412,12 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
             if (P.size() > 0) {
 
                 lblCLiente.setText("Cliente : " + P.get(0).cNombres + " " + P.get(0).cApellidos);
+                lblFechaEval.setText("Fecha de Evaluación :");
 
                 if (N.size()>0) {
+                    String fEval = N.get(0).dFechaEvaluacion;
+                    lblFechaEval.setText("Fecha de Evaluación : " + (fEval == null ? "" : fEval.trim()));
+
                     TxtRazonSoc.setText(N.get(0).cRazonSocial);
                     TxtDirNeg.setText(N.get(0).cDirecNeg);
                     txtRef.setText(N.get(0).cRefDirecNeg);
@@ -702,6 +710,7 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
 
         TxtDoc=(TextView)findViewById(R.id.TxtDoc);
         lblCLiente=(TextView)findViewById(R.id.lblCLiente);
+        lblFechaEval=(TextView)findViewById(R.id.lblFechaEval);
         TxtRazonSoc=(EditText)findViewById(R.id.TxtRazonSoc);
         TxtDirNeg=(EditText)findViewById(R.id.TxtDirNeg);
         txtRef=(EditText)findViewById(R.id.txtRef);
@@ -803,6 +812,7 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
         G = (ClaseGlobal)getIntent().getExtras().getSerializable("DatosGloables");
         vDoc=intent.getStringExtra("vDoc");
         bDatosTemporales=intent.getBooleanExtra("bDatosTemporales", false);
+        bSoloLectura=intent.getBooleanExtra("bSoloLectura", false);
 
         // ValidaUsuario(); // mdipas
 
@@ -834,6 +844,8 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
 
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
 
+        // En modo solo lectura no se pide ubicación ni se activa el GPS
+        if (!bSoloLectura) {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             final AlertDialog.Builder dialog = new AlertDialog.Builder(this);
             dialog.setTitle("Habilitar Localizacion")
@@ -875,6 +887,7 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
         } catch (Exception e) {
 
         }
+        } // fin if (!bSoloLectura)
         //NuevoRegistro();
 
         swtrabajoinformal.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
@@ -905,11 +918,13 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
         adapterRubro = new clsAdapterRubro(rubros, new clsAdapterRubro.OnRubroAction() {
             @Override
             public void onEdit(Rubro rubro, int position) {
+                if (bSoloLectura) return;
                 mostrarDialogoEditar(rubro, position);
             }
 
             @Override
             public void onDelete(int position) {
+                if (bSoloLectura) return;
                 new AlertDialog.Builder(EvaluacionNueva.this )
                         .setTitle("Eliminar rubro")
                         .setMessage("¿Deseas eliminar este rubro?")
@@ -929,11 +944,13 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
         adapterEntidad = new clsAdapterEntidad(entidad, new clsAdapterEntidad.OnEntidadAction() {
             @Override
             public void onEdit(dEntidad entidad, int position) {
+                if (bSoloLectura) return;
                 mostrarDialogoEditarEntidad( entidad, position);
             }
 
             @Override
             public void onDelete(int position) {
+                if (bSoloLectura) return;
                 new AlertDialog.Builder(EvaluacionNueva.this )
                         .setTitle("Eliminar entidad")
                         .setMessage("¿Deseas eliminar esta entidad?")
@@ -1127,7 +1144,31 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
         //cmdtomarfoto=(Button) findViewById(R.id.cmdtomarfoto);
         //cmdtomarfoto.setOnClickListener(v -> verificarPermisoYAbrirCamara());
 
+        if (bSoloLectura) {
+            AplicaSoloLectura();
+        }
 
+    }
+
+    // Modo solo lectura (invocado desde aprobacionnueva): muestra los datos cargados sin permitir cambios
+    private void AplicaSoloLectura() {
+        HabilitaPantalla(false);
+
+        int[] ocultar = { R.id.cmdBuscar, R.id.cmdAceptar, R.id.cmdCancelar, R.id.cmdtomarfoto,
+                R.id.cbotipofoto, R.id.GPS, R.id.cmdgpsdomi, R.id.btnAgregarRubro, R.id.btnAgregarFinancieras };
+        for (int id : ocultar) {
+            View v = findViewById(id);
+            if (v != null) v.setVisibility(View.GONE);
+        }
+
+        int[] deshabilitar = { R.id.etUtilidadBrutaTotal, R.id.etOtrosIngresos, R.id.etGastosNegocio,
+                R.id.etGastosFam, R.id.etDeudasFin, R.id.etUtilidadNetaTotal, R.id.etEndeudamientoMax };
+        for (int id : deshabilitar) {
+            View v = findViewById(id);
+            if (v != null) v.setEnabled(false);
+        }
+
+        setTitle("Evaluación (solo lectura)");
     }
 
     public void CargaDepartamentos(){
@@ -1413,6 +1454,7 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
 
         TextView LbltData = (TextView)findViewById(R.id.lblCLiente);
         LbltData.setText("");
+        lblFechaEval.setText("Fecha de Evaluación :");
 
         EditText TxtData = (EditText)findViewById(R.id.TxtDoc);
         TxtData.setText("");
@@ -2477,6 +2519,7 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
     }
 
     public void TomarFoto(View view){
+        if (bSoloLectura) return;
         if (cbotipofoto.getSelectedItem()==null){
             Toast.makeText(EvaluacionNueva.this, "Debe Seleccionar un tipo de foto", Toast.LENGTH_SHORT).show();
             return;
@@ -2746,6 +2789,7 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
     }
 
     public void GrabaDatos(View view){
+        if (bSoloLectura) return;
 
         DecimalFormat D= new DecimalFormat("###,###.00");
 
@@ -3007,6 +3051,7 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
 
 
     public void GrabaDatosGeo(View view) {
+        if (bSoloLectura) return;
         // mdipas 2024
         /*
         if (Latitud!=null){
@@ -3027,6 +3072,7 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
 
     // Reutiliza ubicaciongps para registrar la geolocalización del domicilio
     public void GrabaDatosGeoDomi(View view) {
+        if (bSoloLectura) return;
         Intent intent = new Intent( getApplication(), ubicaciongps.class);
         intent.putExtra("DatosGloables", G);
         intent.putExtra("ncodcred", 0);

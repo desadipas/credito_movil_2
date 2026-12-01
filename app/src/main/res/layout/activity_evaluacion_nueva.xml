@@ -67,6 +67,13 @@
                 android:text="Cliente :"
                 android:textSize="16sp" />
 
+            <TextView
+                android:id="@+id/lblFechaEval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fecha de Evaluación :"
+                android:textSize="16sp" />
+
 
             <TextView
                 android:id="@+id/LblRazSoc"

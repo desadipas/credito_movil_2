@@ -84,6 +84,7 @@ public class dNegocio implements Serializable {
     public Double nAsumeSemanal=0.0;
     public Double nAsumeCatorcenal=0.0;
     public Double nAsumeMensual=0.0;
+    public String dFechaEval= "";
 
 
 }

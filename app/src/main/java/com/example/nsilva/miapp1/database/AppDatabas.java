@@ -20,6 +20,9 @@ import com.example.nsilva.miapp1.entidad.eNegocioEntidades;
 import com.example.nsilva.miapp1.entidad.eNegocioImagenes;
 import com.example.nsilva.miapp1.entidad.eNegocioRubros;
 import com.example.nsilva.miapp1.entidad.ePago;
+import com.example.nsilva.miapp1.entidad.eGrupoComunal;
+import com.example.nsilva.miapp1.entidad.eGrupoComunalCargo;
+import com.example.nsilva.miapp1.entidad.eGrupoComunalSocio;
 import com.example.nsilva.miapp1.entidad.ePagogrupalcabecera;
 import com.example.nsilva.miapp1.entidad.ePagogrupalcabeceraDetalle;
 import com.example.nsilva.miapp1.entidad.ePersona;
@@ -54,10 +57,23 @@ import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-@Database(entities = {eGestoresCobranza.class, eTarifarioMicroJuniorSemanal.class, eTarifarioMicroSemanal.class, eSBSHistDet.class, eSBSHist.class, eRecordcliente.class, eAprobacionimagenes.class, eAprobacion.class, eVerificacionCliente.class,  eVerificacionClienteImagenes.class,  eAmpliaciones.class, ePago.class, eCalendarioPago.class, eCatalogocodigos.class, eKardexpago.class, eUsuario.class, eUsuarioroles.class, ePersona.class, eNegocio.class, eNegocioImagenes.class, eZona.class, eSolicitud.class, eTarifarioAgencia.class, eNegocioConsumo.class, eVerificacion.class, eVerificacionFotos.class, eClientesInactivos.class, eCreditosXDesemb.class, eArticuloFamilia.class, eArticuloMarcas.class, eArticuloModelo.class, eTasacion.class, eTasacionimagenes.class, eDepositos.class, eTarifarioMicro.class, eTarifarioGrupal.class, ePagogrupalcabecera.class, ePagogrupalcabeceraDetalle.class, eProductosServ.class, eVerificacionReferencia.class, eVarnegocio.class, eNegocioRubros.class, eNegocioEntidades.class, eDatosTemporal.class, eDatosTemporalFotos.class},version = 54, exportSchema = true)
+@Database(entities = {eGestoresCobranza.class, eTarifarioMicroJuniorSemanal.class, eTarifarioMicroSemanal.class, eSBSHistDet.class, eSBSHist.class, eRecordcliente.class, eAprobacionimagenes.class, eAprobacion.class, eVerificacionCliente.class,  eVerificacionClienteImagenes.class,  eAmpliaciones.class, ePago.class, eCalendarioPago.class, eCatalogocodigos.class, eKardexpago.class, eUsuario.class, eUsuarioroles.class, ePersona.class, eNegocio.class, eNegocioImagenes.class, eZona.class, eSolicitud.class, eTarifarioAgencia.class, eNegocioConsumo.class, eVerificacion.class, eVerificacionFotos.class, eClientesInactivos.class, eCreditosXDesemb.class, eArticuloFamilia.class, eArticuloMarcas.class, eArticuloModelo.class, eTasacion.class, eTasacionimagenes.class, eDepositos.class, eTarifarioMicro.class, eTarifarioGrupal.class, ePagogrupalcabecera.class, ePagogrupalcabeceraDetalle.class, eProductosServ.class, eVerificacionReferencia.class, eVarnegocio.class, eNegocioRubros.class, eNegocioEntidades.class, eDatosTemporal.class, eDatosTemporalFotos.class, eGrupoComunal.class, eGrupoComunalSocio.class, eGrupoComunalCargo.class},version = 55, exportSchema = true)
 public abstract class AppDatabas extends RoomDatabase {
 
     private static AppDatabas instance;
+
+    // Grupos comunales offline: cabecera + socios + cargos (descargados en sincronizando)
+    static final Migration MIGRATION_54_55 = new Migration(54, 55) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            // SQL = el que genera Room (AppDatabas_Impl.createAllTables)
+            database.execSQL("CREATE TABLE IF NOT EXISTS `tabla_grupocomunal` (`nIdGrupo` INTEGER NOT NULL, `cNombre` TEXT, `sNomAge` TEXT, `sCodUsuCob` TEXT, `cLugarProxReunion` TEXT, `dFechaReunion` INTEGER, `nNumSocios` INTEGER NOT NULL, `cNomEstado` TEXT, `nCodEstado` INTEGER NOT NULL, `nNumCiclo` INTEGER NOT NULL, `cDNISocio` TEXT, `nDiasAtraso` INTEGER NOT NULL, `dFecVenc` INTEGER, `nNumCuotas` INTEGER NOT NULL, `nFormaPago` INTEGER NOT NULL, `cUser` TEXT, `dFechareg` INTEGER, PRIMARY KEY(`nIdGrupo`))");
+            database.execSQL("CREATE TABLE IF NOT EXISTS `tabla_grupocomunalsocio` (`nID` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nIdGrupo` INTEGER NOT NULL, `nOrden` INTEGER NOT NULL, `cDNI` TEXT, `cApellidos` TEXT, `cNombres` TEXT, `nMontoAhorroProgramado` REAL, `cCodCargo` TEXT, `nCodCred` INTEGER NOT NULL, `nCodAge` INTEGER NOT NULL, `nMontoPrestamo` REAL, `sCuotas` TEXT, `nNumCuotas` INTEGER NOT NULL, `nNroCuotaMin` INTEGER NOT NULL, `nMontoCuota` REAL, `dFecVenc` INTEGER, `nDiasAtraso` INTEGER NOT NULL, `cEstado` TEXT, `nSaldoK` REAL, `cNomCargo` TEXT, `nCodEstado` INTEGER NOT NULL)");
+            database.execSQL("CREATE INDEX IF NOT EXISTS `index_tabla_grupocomunalsocio_nIdGrupo` ON `tabla_grupocomunalsocio` (`nIdGrupo`)");
+            database.execSQL("CREATE TABLE IF NOT EXISTS `tabla_grupocomunalcargo` (`nID` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nIdGrupo` INTEGER NOT NULL, `nOrden` INTEGER NOT NULL, `nCodigo` INTEGER NOT NULL, `cDescripcion` TEXT, `cValor` TEXT)");
+            database.execSQL("CREATE INDEX IF NOT EXISTS `index_tabla_grupocomunalcargo_nIdGrupo` ON `tabla_grupocomunalcargo` (`nIdGrupo`)");
+        }
+    };
 
     // Tablas DatosTemporal y DatosTemporalFotos (fotos y coordenadas temporales por documento)
     static final Migration MIGRATION_52_53 = new Migration(52, 53) {
@@ -123,6 +139,9 @@ public abstract class AppDatabas extends RoomDatabase {
     public abstract NegocioEntidadesDAO GetNegociosEntidadesDAO();
     public abstract DatosTemporalDAO GetDatosTemporalDAO();
     public abstract DatosTemporalFotosDAO GetDatosTemporalFotosDAO();
+    public abstract GrupoComunalDAO GetGrupoComunalDAO();
+    public abstract GrupoComunalSocioDAO GetGrupoComunalSocioDAO();
+    public abstract GrupoComunalCargoDAO GetGrupoComunalCargoDAO();
 
     public static synchronized AppDatabas getIntance(Context context){
 
@@ -131,7 +150,7 @@ public abstract class AppDatabas extends RoomDatabase {
             instance = Room.databaseBuilder(context.getApplicationContext(),AppDatabas.class,
                     "bd_Negocio")
                     .allowMainThreadQueries()
-                    .addMigrations(MIGRATION_51_52, MIGRATION_52_53)
+                    .addMigrations(MIGRATION_51_52, MIGRATION_52_53, MIGRATION_54_55)
                     .fallbackToDestructiveMigration()
                     .build();
         }

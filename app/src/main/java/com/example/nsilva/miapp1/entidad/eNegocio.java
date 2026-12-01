@@ -211,5 +211,8 @@ public class eNegocio {
     @ColumnInfo(name = "nCodEval")
     public int nCodEval=0;
 
+    @ColumnInfo(name = "dFechaEval")
+    public String dFechaEvaluacion="";
+
 
 }

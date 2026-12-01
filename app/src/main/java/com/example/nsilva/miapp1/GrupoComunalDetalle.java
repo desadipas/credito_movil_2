@@ -406,6 +406,34 @@ public class GrupoComunalDetalle extends AppCompatActivity implements ListView.O
 
     }
 
+    /**
+     * Nuevo ciclo: elimina el listado de socios (solo en pantalla),
+     * siempre que todos los socios tengan cEstado = CANCELADO o RECHAZADO.
+     */
+    public void NuevoCiclo(View v){
+
+        if (GC == null || GC.ListaSocios == null || GC.ListaSocios.isEmpty()) {
+            Toast.makeText(this, "El grupo no tiene socios", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        for (clsGrupoComunalSocio s : GC.ListaSocios) {
+            String estado = s.cEstado == null ? "" : s.cEstado.trim();
+            if (!estado.equalsIgnoreCase("CANCELADO") && !estado.equalsIgnoreCase("RECHAZADO")) {
+                Toast.makeText(this, "No se puede iniciar un nuevo ciclo: todos los socios deben estar CANCELADOS o RECHAZADOS", Toast.LENGTH_LONG).show();
+                return;
+            }
+        }
+
+        GC.ListaSocios.clear();
+        if (lstSocios.getAdapter() != null) {
+            lstSocios.getAdapter().notifyDataSetChanged();
+        }
+        ((TextView) findViewById(R.id.textView102)).setText("0");
+
+        Toast.makeText(this, "Listado de socios eliminado. Nuevo ciclo listo", Toast.LENGTH_SHORT).show();
+    }
+
     @Override
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
 

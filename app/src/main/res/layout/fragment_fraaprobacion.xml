@@ -33,12 +33,13 @@
                 <LinearLayout
                     android:orientation="horizontal"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
 
                     <TextView
                         android:textColor="@color/colorPrimary"
                         android:text="Sujeto a Verificación: "
-                        android:layout_width="150dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
 
                     <TextView
@@ -46,19 +47,22 @@
                         android:textStyle="bold"
                         android:textColor="@color/colorAccent"
                         android:text="SI"
-                        android:layout_width="40dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
 
                     <Button
                         android:id="@+id/cmdenviaverif"
                         android:text="Enviar para Verificación"
-                        android:layout_width="150dp"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
                         android:layout_height="wrap_content"/>
 
                     <Button
                         android:id="@+id/btnVerificacion"
                         android:text="Verificación"
-                        android:layout_width="150dp"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
                         android:layout_height="wrap_content"/>
 
                 </LinearLayout>

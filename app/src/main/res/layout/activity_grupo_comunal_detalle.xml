@@ -124,6 +124,7 @@
 
         </LinearLayout>
             <LinearLayout
+                android:visibility="gone"
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -144,6 +145,13 @@
                 android:layout_height="wrap_content"
                 android:onClick="LlamaNuevoSocio"
                 android:text="Agregar Socios" />
+
+            <Button
+                android:id="@+id/cmdnuevociclo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="NuevoCiclo"
+                android:text="Nuevo ciclo" />
 
             <Switch
                 android:id="@+id/swampliar"

@@ -10,10 +10,12 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.nsilva.miapp1.database.AppDatabas;
+import com.example.nsilva.miapp1.database.GrupoComunalRepositorio;
 import com.example.nsilva.miapp1.entidad.clsTasaPreferencial;
 
 import java.io.IOException;
@@ -130,66 +132,28 @@ public class gruposcomunales extends AppCompatActivity  implements ListView.OnIt
 
     }
 
+    /**
+     * Lee los grupos comunales desde la BD local (descargados en sincronizando,
+     * solicitud 6) con sus socios y cargos ya reconstruidos.
+     */
     public void RecuperaData(){
 
-        restService= new RestService();
-        CC= new inNegocio();
-
-        CC.sCodUsu=G.sUser;
-        CC.nSolicitud=6;
-        CC.sToken="";
-
-
-        Call<outNegocio> Response=restService.getServiceNegocio().PostNegocio(CC);
-        Response.enqueue(new Callback<outNegocio>() {
-            @Override
-            public void onResponse(Call<outNegocio> call, Response<outNegocio> response) {
-                String S;
-
-                S=response.body().sRespuesta;
-                oNegResp=response.body();
-                //grupoComunalList = oNegResp.ListaGrupos;
-                LLenaLista();
-
-                if (gruposcomunales.this.pd != null) {
-                    gruposcomunales.this.pd.dismiss();
-                }
-
-            }
-
-            @Override
-            public void onFailure(Call<outNegocio> call, Throwable throwable) {
-                String E;
-                E=throwable.getMessage();
-
-            }
-
-        });
-
+        oNegResp = new outNegocio();
+        oNegResp.ListaGrupos = GrupoComunalRepositorio.leer(AppDatabas.getIntance(this), G.sUser);
 
     }
 
     @Override
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
 
+        // Se toma el grupo del adapter visible (lista completa o filtrada por la búsqueda)
+        clsGrupoComunal grupo = (clsGrupoComunal) adapterView.getItemAtPosition(i);
+
         Intent intent = new Intent(this, GrupoComunalDetalle.class);
-        //intent.putExtra("grupo", oNegResp.ListaGrupos.get(i));
-        intent.putExtra("grupo", oNegResp.ListaGrupos.size() == temp.size() ? temp.get(i) : oNegResp.ListaGrupos.get(i));
+        intent.putExtra("grupo", grupo);
         intent.putExtra("DatosGloables", G);
         intent.putExtra("tipoact", 1);
-        if (oNegResp.ListaGrupos.size() == temp.size()){
-            if (temp.get(i).nFormaPago==2){
-                intent.putExtra("nProd","15");
-            }else{
-                intent.putExtra("nProd","9");
-            }
-        }else{
-            if (oNegResp.ListaGrupos.get(i).nFormaPago==2){
-                intent.putExtra("nProd","15");
-            }else{
-                intent.putExtra("nProd","9");
-            }
-        }
+        intent.putExtra("nProd", grupo.nFormaPago == 2 ? "15" : "9");
 
         startActivity(intent);
 
@@ -217,6 +181,19 @@ public class gruposcomunales extends AppCompatActivity  implements ListView.OnIt
         @Override
         protected void onPostExecute(String result) {
 
+            if (gruposcomunales.this.pd != null) {
+                gruposcomunales.this.pd.dismiss();
+            }
+
+            if (isFinishing()) {
+                return;
+            }
+
+            LLenaLista();
+
+            if (oNegResp.ListaGrupos.isEmpty()) {
+                Toast.makeText(gruposcomunales.this, "No hay grupos comunales, sincronice primero", Toast.LENGTH_SHORT).show();
+            }
 
         }
 

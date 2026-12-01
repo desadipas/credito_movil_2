@@ -13,6 +13,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.nsilva.miapp1.database.AppDatabas;
+import com.example.nsilva.miapp1.database.GrupoComunalRepositorio;
 import com.example.nsilva.miapp1.entidad.eAmpliaciones;
 import com.example.nsilva.miapp1.entidad.eArticuloFamilia;
 import com.example.nsilva.miapp1.entidad.eArticuloMarcas;
@@ -37,7 +38,10 @@ import com.example.nsilva.miapp1.entidad.eTarifarioMicroSemanal;
 import com.example.nsilva.miapp1.entidad.eUsuario;
 import com.example.nsilva.miapp1.entidad.eVerificacion;
 import com.example.nsilva.miapp1.entidad.eZona;
+import com.example.nsilva.miapp1.entidad.vListaClientesPorVerificarFotos;
+import com.example.nsilva.miapp1.service.FotoVerificacionAdapter;
 
+import java.io.File;
 import java.io.IOException;
 import java.text.DateFormat;
 import java.util.Calendar;
@@ -188,7 +192,9 @@ public class sincronizando extends AppCompatActivity {
 
                     this.pd = ProgressDialog.show(this, "Procesando", "Espere unos segundos...", true, false);
 
-                    restService = new RestService();
+                    // Las fotos se vuelcan a disco durante el parseo para evitar OutOfMemoryError
+                    FotoVerificacionAdapter.limpiar(sincronizando.this);
+                    restService = new RestService(sincronizando.this);
                     CC = new inNegocio();
 
                     CC.nSolicitud = 25;
@@ -201,6 +207,15 @@ public class sincronizando extends AppCompatActivity {
                         public void onResponse(Call<outNegocio> call, retrofit2.Response<outNegocio> response) {
                             String S;
                             DateFormat df;
+
+                            if (!response.isSuccessful() || response.body() == null) {
+                                if (sincronizando.this.pd != null) {
+                                    sincronizando.this.pd.dismiss();
+                                }
+                                FotoVerificacionAdapter.limpiar(sincronizando.this);
+                                Toast.makeText(sincronizando.this, "Error del servidor al sincronizar (código " + response.code() + ")", Toast.LENGTH_SHORT).show();
+                                return;
+                            }
 
                             S = response.body().sRespuesta;
                             oNegResp = response.body();
@@ -237,6 +252,8 @@ public class sincronizando extends AppCompatActivity {
                             // mdipas diciembre
                             appDatabase.GetNegociosEntidadesDAO().TruncateTable();
                             appDatabase.GetNegociosRubrosDAO().TruncateTable();
+                            // Grupos comunales offline (cabecera + socios + cargos)
+                            GrupoComunalRepositorio.truncar(appDatabase);
                             //
 
                             if (sincronizando.this.pd != null) {
@@ -256,11 +273,12 @@ public class sincronizando extends AppCompatActivity {
 
                                 Toast.makeText(sincronizando.this, "No hay conexion a Internet", Toast.LENGTH_SHORT).show();
                             } else {
-                                Toast.makeText(sincronizando.this, t.getMessage().toString(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(sincronizando.this, String.valueOf(t.getMessage()), Toast.LENGTH_SHORT).show();
                             }
                             if (sincronizando.this.pd != null) {
                                 sincronizando.this.pd.dismiss();
                             }
+                            FotoVerificacionAdapter.limpiar(sincronizando.this);
                         }
                     });
 
@@ -447,6 +465,14 @@ public class sincronizando extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onDestroy() {
+        if (pd != null && pd.isShowing()) {
+            pd.dismiss();
+        }
+        super.onDestroy();
+    }
+
     public void LlamaMenuMain(){
 
         Intent intent = new Intent(this, menumain.class);
@@ -456,6 +482,8 @@ public class sincronizando extends AppCompatActivity {
     }
 
     private  class  TaskProgressBar extends AsyncTask<String, Integer, String> {
+
+        private boolean bErrorGruposComunales = false;
 
         @Override
         protected String doInBackground(String... strings) {
@@ -562,6 +590,7 @@ public class sincronizando extends AppCompatActivity {
                 oNeg.nAsumeSemanal= oNegResp.oNegocios.get(i).nAsumeSemanal;
                 oNeg.nAsumeCatorcenal= oNegResp.oNegocios.get(i).nAsumeCatorcenal;
                 oNeg.nAsumeMensual= oNegResp.oNegocios.get(i).nAsumeMensual;
+                oNeg.dFechaEvaluacion = oNegResp.oNegocios.get(i).dFechaEval;
 
 
                 appDatabase.GetNegocioDAO().insert(oNeg);
@@ -993,9 +1022,27 @@ public class sincronizando extends AppCompatActivity {
                     oVerificacionesFoto.cUser = G.sUser;
                     oVerificacionesFoto.cDoc = oNegResp.oListaClientesPorVerificarFotos.get(i).cDoc;
                     oVerificacionesFoto.cCodTipo = "1";
-                    oVerificacionesFoto.nImagen = oNegResp.oListaClientesPorVerificarFotos.get(i).nFoto;
+                    vListaClientesPorVerificarFotos oFotoResp = oNegResp.oListaClientesPorVerificarFotos.get(i);
+                    if (oFotoResp.cRutaTemp != null) {
+                        try {
+                            oVerificacionesFoto.nImagen = FotoVerificacionAdapter.leer(oFotoResp.cRutaTemp);
+                        } catch (IOException e) {
+                            oVerificacionesFoto.nImagen = null;
+                        }
+                    } else {
+                        oVerificacionesFoto.nImagen = oFotoResp.nFoto;
+                    }
 
                     appDatabase.GetNegocioimagenDAO().insert(oVerificacionesFoto);
+
+                    // Liberar memoria y disco de esta foto
+                    oVerificacionesFoto.nImagen = null;
+                    oFotoResp.nFoto = null;
+                    if (oFotoResp.cRutaTemp != null) {
+                        //noinspection ResultOfMethodCallIgnored
+                        new File(oFotoResp.cRutaTemp).delete();
+                        oFotoResp.cRutaTemp = null;
+                    }
 
                     nTotal = N;
                     nCur = i;
@@ -1247,8 +1294,38 @@ public class sincronizando extends AppCompatActivity {
                 }
             }
 
+            ImportarGruposComunales();
+
             return null;
 
+        }
+
+        /**
+         * Descarga los grupos comunales (solicitud 6, la misma que usaba
+         * gruposcomunales.RecuperaData) y los guarda en las tablas locales.
+         * Corre en el hilo de fondo de la tarea, por eso la llamada es síncrona.
+         */
+        private void ImportarGruposComunales() {
+            try {
+                inNegocio oReq = new inNegocio();
+                oReq.sCodUsu = G.sUser;
+                oReq.nSolicitud = 6;
+                oReq.sToken = "";
+
+                retrofit2.Response<outNegocio> resp =
+                        new RestService().getServiceNegocio().PostNegocio(oReq).execute();
+
+                if (!resp.isSuccessful() || resp.body() == null) {
+                    bErrorGruposComunales = true;
+                    return;
+                }
+
+                GrupoComunalRepositorio.guardar(appDatabase, resp.body().ListaGrupos, G.sUser);
+                publishProgress(100, 7);
+
+            } catch (Exception e) {
+                bErrorGruposComunales = true;
+            }
         }
 
         @Override
@@ -1291,7 +1368,11 @@ public class sincronizando extends AppCompatActivity {
             prginactivos.setProgress(0);
             lblprginactivos.setText("" + " 100%");
 
-            Toast.makeText(sincronizando.this,"Sincronizacion EXITOSA",Toast.LENGTH_SHORT).show();
+            if (bErrorGruposComunales) {
+                Toast.makeText(sincronizando.this,"Sincronizacion EXITOSA, pero no se pudieron descargar los Grupos Comunales",Toast.LENGTH_LONG).show();
+            } else {
+                Toast.makeText(sincronizando.this,"Sincronizacion EXITOSA",Toast.LENGTH_SHORT).show();
+            }
 
             sincronizando.this.finish();
             //LLamar a Menumain

@@ -7,12 +7,14 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.example.nsilva.miapp1.database.AppDatabas;
 import com.example.nsilva.miapp1.entidad.eAprobacion;
+import com.example.nsilva.miapp1.entidad.eNegocio;
 import com.example.nsilva.miapp1.entidad.fraaprobacion;
 import com.example.nsilva.miapp1.fragment.fradatoscliente;
 import com.example.nsilva.miapp1.fragment.frafotosaprobacion;
@@ -33,6 +35,7 @@ public class aprobacionnueva extends AppCompatActivity {
     Button cmdsbs;
     Button cmdsbsdetalle;
     Button cmdaprobacion;
+    Button cmdevaluacion;
     TextView txttipocredito;
     Fragment fragment;
     List<eAprobacion> oListaAprobacion;
@@ -64,6 +67,7 @@ public class aprobacionnueva extends AppCompatActivity {
         cmdsbs = (Button)  findViewById(R.id.cmdsbs);
         cmdsbsdetalle = (Button)  findViewById(R.id.cmdsbsdetalle);
         cmdaprobacion = (Button)  findViewById(R.id.cmdaprobacion);
+        cmdevaluacion = (Button)  findViewById(R.id.cmdevaluacion);
         txttipocredito = (TextView)  findViewById(R.id.txttipocredito);
 
         txttipocredito.setText(oListaAprobacion.get(0).cTipoAprobacion);
@@ -172,6 +176,16 @@ public class aprobacionnueva extends AppCompatActivity {
             }
         });
 
+        // EvaluacionNueva es un Activity (no Fragment): se abre encima, en modo solo lectura
+        cmdevaluacion.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                AbrirEvaluacion();
+            }
+        });
+
 
         fragment = new fradatoscliente();
         Bundle args = new Bundle();
@@ -180,6 +194,29 @@ public class aprobacionnueva extends AppCompatActivity {
         fragment.setArguments(args);
         insertarfragmento();
 
+    }
+
+    public void AbrirEvaluacion() {
+
+        appDatabase = AppDatabas.getIntance(this);
+        List<eNegocio> N = appDatabase.GetNegocioDAO().ListaNegocio(sDoc == null ? "" : sDoc.trim());
+
+        if (N == null || N.size() == 0) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Atención!!")
+                    .setMessage("No hay evaluación registrada en este equipo para el DNI " + sDoc)
+                    .setCancelable(false)
+                    .setNeutralButton("Aceptar", null)
+                    .show();
+            return;
+        }
+
+        Intent intent = new Intent(this, EvaluacionNueva.class);
+        intent.putExtra("bDatosTemporales", false);
+        intent.putExtra("DatosGloables", G);
+        intent.putExtra("vDoc", sDoc.trim());
+        intent.putExtra("bSoloLectura", true);
+        startActivity(intent);
     }
 
     public void insertarfragmento() {

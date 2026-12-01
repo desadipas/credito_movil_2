@@ -1,6 +1,10 @@
 package com.example.nsilva.miapp1;
 
+import android.content.Context;
+
+import com.example.nsilva.miapp1.entidad.vListaClientesPorVerificarFotos;
 import com.example.nsilva.miapp1.service.APICallback;
+import com.example.nsilva.miapp1.service.FotoVerificacionAdapter;
 import com.example.nsilva.miapp1.service.retrofit.RetrofitCallbackWrapper;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -19,11 +23,23 @@ public class RestService {
     private static final String DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss";
 
     public RestService(){
+        this(null);
+    }
+
+    /**
+     * Con context != null, las fotos de oListaClientesPorVerificarFotos se vuelcan a
+     * archivos temporales durante el parseo (ver FotoVerificacionAdapter).
+     */
+    public RestService(Context context){
 
         oConfig= new ClaseGlobal();
-        Gson gson = new GsonBuilder()
-                .setDateFormat(DATE_FORMAT)
-                .create();
+        GsonBuilder builder = new GsonBuilder()
+                .setDateFormat(DATE_FORMAT);
+        if (context != null) {
+            builder.registerTypeAdapter(vListaClientesPorVerificarFotos.class,
+                    new FotoVerificacionAdapter(context));
+        }
+        Gson gson = builder.create();
 
 
         OkHttpClient okHttpClient = new OkHttpClient.Builder()

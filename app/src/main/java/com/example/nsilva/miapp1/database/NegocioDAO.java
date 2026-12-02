@@ -30,5 +30,9 @@ public interface NegocioDAO {
     @Query("Delete from tabla_negocio")
     void TruncateTable();
 
+    // Registro en línea (nSolicitud 146) correcto
+    @Query("update tabla_negocio set nEnviado=1 where cDoc=:psDoc")
+    void MarcarEnviado(String psDoc);
+
 
 }

@@ -82,6 +82,8 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+
+import com.example.nsilva.miapp1.service.EnvioPersonaNegocio;
 import java.util.List;
 import java.util.Locale;
 
@@ -2804,9 +2806,20 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
         try {
 
             eNegocio oNeg;
-            oNeg=new eNegocio();
 
             EditText txtData = (EditText)findViewById(R.id.TxtDoc);
+
+            // Editar: se parte del registro existente para no perder los campos que no están
+            // en el formulario (nCodEval, dFechaEvaluacion, cCodDist, nRefrigerio, nTransporte, dFechareg)
+            appDatabase = AppDatabas.getIntance(EvaluacionNueva.this);
+            List<eNegocio> lExiste = appDatabase.GetNegocioDAO().ListaNegocio(txtData.getText().toString().trim());
+            if (lExiste != null && lExiste.size() > 0) {
+                oNeg = lExiste.get(0);
+            } else {
+                oNeg = new eNegocio();
+                oNeg.dFechareg = new Date();
+            }
+
             oNeg.cDoc= txtData.getText().toString().trim();
             txtData = (EditText)findViewById(R.id.TxtRazonSoc);
             oNeg.cRazonSocial= txtData.getText().toString().trim();
@@ -2894,8 +2907,9 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
             // end
 
             oNeg.nActualizado=1;
+            oNeg.nEnviado=0; // pendiente hasta que el servidor confirme (146)
 
-            appDatabase = AppDatabas.getIntance(EvaluacionNueva.this);
+            // 1) Siempre se graba primero en el celular
             appDatabase.GetNegocioDAO().insert(oNeg);
 
             //Graba fotos
@@ -2982,8 +2996,8 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
                 }
             }
 
-            Toast.makeText(EvaluacionNueva.this,"Registro de Negocio Correcto",Toast.LENGTH_SHORT).show();
-            this.finish();
+            // 2) Registro en línea (nSolicitud 146)
+            EnviaNegocioOnline(oNeg.cDoc);
 
 
         } catch (Exception e) {
@@ -2991,6 +3005,38 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
         }
 
 
+    }
+
+    private void EnviaNegocioOnline(String cDoc){
+        final Button cmdGraba = findViewById(R.id.cmdAceptar);
+        if (cmdGraba != null) cmdGraba.setEnabled(false);
+        this.pd = ProgressDialog.show(this, "Procesando", "Registrando evaluación de negocio...", true, false);
+
+        EnvioPersonaNegocio.enviarNegocio(this, G, cDoc, new EnvioPersonaNegocio.Resultado() {
+            @Override
+            public void fin(int estado, String mensaje) {
+                if (EvaluacionNueva.this.pd != null) EvaluacionNueva.this.pd.dismiss();
+                if (cmdGraba != null) cmdGraba.setEnabled(true);
+                if (isFinishing()) return;
+
+                if (estado == EnvioPersonaNegocio.RECHAZADO) {
+                    // El backend no aceptó el registro: se muestra su mensaje y se queda en pantalla
+                    new AlertDialog.Builder(EvaluacionNueva.this)
+                            .setTitle("Evaluación de Negocio")
+                            .setMessage(mensaje.isEmpty() ? "El servidor no aceptó el registro" : mensaje)
+                            .setPositiveButton("Aceptar", null)
+                            .show();
+                    return;
+                }
+
+                if (estado == EnvioPersonaNegocio.ENVIADO) {
+                    Toast.makeText(EvaluacionNueva.this, mensaje.isEmpty() ? "Evaluación registrada en línea" : mensaje, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(EvaluacionNueva.this, mensaje, Toast.LENGTH_LONG).show();
+                }
+                EvaluacionNueva.this.finish();
+            }
+        });
     }
 
     public void Cancelar(View view){

@@ -30,5 +30,9 @@ public interface PersonaDAO {
     @Query("Delete from tabla_persona")
     void TruncateTable();
 
+    // Registro en línea (nSolicitud 145) correcto
+    @Query("update tabla_persona set nPorEnviar=0 where cDoc=:psDoc")
+    void MarcarEnviado(String psDoc);
+
 
 }

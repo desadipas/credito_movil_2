@@ -28,7 +28,10 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+
+import com.example.nsilva.miapp1.service.EnvioPersonaNegocio;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -568,9 +571,20 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
 
 
         ePersona P;
-        P= new ePersona();
 
         try {
+
+            // Editar: se parte del registro existente para no perder los campos que no están
+            // en el formulario (cCategoria, nMontoMaximo, nPlazoMaximo, nCodCred, nSaldoCap, etc.)
+            appDatabase = AppDatabas.getIntance(Persona.this);
+            String cDocAct = ((EditText)findViewById(R.id.TxtDoc)).getText().toString().trim();
+            List<ePersona> lExiste = appDatabase.GetPersonaDAO().ListaPersona(cDocAct);
+            if (lExiste != null && lExiste.size() > 0) {
+                P = lExiste.get(0);
+            } else {
+                P = new ePersona();
+                P.dFechareg = new Date();
+            }
 
 
             EditText txtData = (EditText)findViewById(R.id.TxtDoc);
@@ -627,17 +641,51 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
             P.nTipoDoc = Integer.valueOf(spTipoDoc.getSelectedItem().toString().substring(spTipoDoc.getSelectedItem().toString().length()-15).trim());
             P.nTipoDocConyuge = Integer.valueOf(spTipoDocConyuge.getSelectedItem().toString().substring(spTipoDocConyuge.getSelectedItem().toString().length()-15).trim());
             P.nActualizado=1;
+            P.nPorEnviar=1; // pendiente hasta que el servidor confirme (145)
 
-            appDatabase = AppDatabas.getIntance(Persona.this);
+            // 1) Siempre se graba primero en el celular
             appDatabase.GetPersonaDAO().insert(P);
 
-            Toast.makeText(Persona.this,"Registro de Persona Correcto",Toast.LENGTH_SHORT).show();
-            this.finish();
+            // 2) Registro en línea (nSolicitud 145)
+            EnviaPersonaOnline(P.cDoc);
 
         } catch (Exception e) {
-            Log.e("ERROR", e.getMessage());
+            Log.e("ERROR", String.valueOf(e.getMessage()));
+            Toast.makeText(Persona.this, "Error al grabar: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
 
+    }
+
+    private void EnviaPersonaOnline(String cDoc){
+        final Button cmdGraba = findViewById(R.id.cmdAceptar);
+        if (cmdGraba != null) cmdGraba.setEnabled(false);
+        this.pd = ProgressDialog.show(this, "Procesando", "Registrando persona...", true, false);
+
+        EnvioPersonaNegocio.enviarPersona(this, G, cDoc, new EnvioPersonaNegocio.Resultado() {
+            @Override
+            public void fin(int estado, String mensaje) {
+                if (Persona.this.pd != null) Persona.this.pd.dismiss();
+                if (cmdGraba != null) cmdGraba.setEnabled(true);
+                if (isFinishing()) return;
+
+                if (estado == EnvioPersonaNegocio.RECHAZADO) {
+                    // El backend no aceptó el registro: se muestra su mensaje y se queda en pantalla
+                    new AlertDialog.Builder(Persona.this)
+                            .setTitle("Registro de Persona")
+                            .setMessage(mensaje.isEmpty() ? "El servidor no aceptó el registro" : mensaje)
+                            .setPositiveButton("Aceptar", null)
+                            .show();
+                    return;
+                }
+
+                if (estado == EnvioPersonaNegocio.ENVIADO) {
+                    Toast.makeText(Persona.this, mensaje.isEmpty() ? "Persona registrada en línea" : mensaje, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(Persona.this, mensaje, Toast.LENGTH_LONG).show();
+                }
+                Persona.this.finish();
+            }
+        });
     }
 
     public void CargaDataPersona(){

@@ -1707,6 +1707,8 @@ public class solcredpyme extends AppCompatActivity {
             T.cDoc = cDoc;
             T.cNombres = P.get(0).cNombres;
             T.cApellidos = P.get(0).cApellidos;
+            T.cApeMaterno = P.get(0).cApeMaterno == null ? "" : P.get(0).cApeMaterno;
+            T.cApeCasado = P.get(0).cApeCasado == null ? "" : P.get(0).cApeCasado;
             SimpleDateFormat F = new SimpleDateFormat("dd/MM/yyyy");
             T.dFechaNac = F.format(P.get(0).dFechaNac);
             T.cGenero = P.get(0).cCodGenero;

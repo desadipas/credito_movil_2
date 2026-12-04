@@ -44,4 +44,11 @@ public class clsExperian implements Serializable {
     @SerializedName("oEntidadesDetalle")
     public ArrayList<clsExperianEntDet> oEntidadesDetalle;
 
+    @SerializedName("cApeMat")
+    public String cApeMat;
+    @SerializedName("cApePat")
+    public String cApePat;
+    @SerializedName("cNombres")
+    public String cNombres;
+
 }

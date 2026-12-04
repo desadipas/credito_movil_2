@@ -176,5 +176,13 @@
             android:onClick="Aceptar"
             android:text="Aceptar" />
 
+        <Button
+            android:id="@+id/cmdeliminartemp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:onClick="EliminarTemporales"
+            android:text="Eliminar Temporales" />
+
     </LinearLayout>
 </ScrollView>

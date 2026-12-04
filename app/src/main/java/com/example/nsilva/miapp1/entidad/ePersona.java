@@ -28,6 +28,12 @@ public class ePersona {
     @ColumnInfo(name = "cApellidos")
     public String cApellidos;
 
+    @ColumnInfo(name = "cApeMaterno")
+    public String cApeMaterno="";
+
+    @ColumnInfo(name = "cApeCasado")
+    public String cApeCasado="";
+
     @ColumnInfo(name = "cNombres")
     public String cNombres;
 

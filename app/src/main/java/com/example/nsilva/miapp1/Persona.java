@@ -18,6 +18,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.nsilva.miapp1.database.AppDatabas;
+import com.example.nsilva.miapp1.entidad.clsExperian;
 import com.example.nsilva.miapp1.entidad.clsTasacionCliente;
 import com.example.nsilva.miapp1.entidad.eCatalogocodigos;
 import com.example.nsilva.miapp1.entidad.ePersona;
@@ -327,6 +328,14 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
                 {
                     lyTipoDocConyuge.setVisibility( View.VISIBLE );
                 }
+                // Apellido de casado(a): solo aplica si es casado(a)
+                EditText txtApeCasadoSel = findViewById(R.id.txtApeCasado);
+                if (nCodEstadoCiv == 2) {
+                    txtApeCasadoSel.setEnabled(findViewById(R.id.cmdAceptar).isEnabled());
+                } else {
+                    txtApeCasadoSel.setText("");
+                    txtApeCasadoSel.setEnabled(false);
+                }
                 break;
 
         }
@@ -593,6 +602,10 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
             P.cNombres= txtData.getText().toString().trim();
             txtData = (EditText)findViewById(R.id.TxtApe);
             P.cApellidos=  txtData.getText().toString().trim();
+            txtData = (EditText)findViewById(R.id.txtApeMaterno);
+            P.cApeMaterno= txtData.getText().toString().trim();
+            txtData = (EditText)findViewById(R.id.txtApeCasado);
+            P.cApeCasado= txtData.getText().toString().trim();
             txtData = (EditText)findViewById(R.id.TxtFecNac);
             SimpleDateFormat F;
             F=new SimpleDateFormat("dd/MM/yyyy");
@@ -613,6 +626,7 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
             P.cTelefFijo= txtData.getText().toString().trim();
             spData = (Spinner)findViewById(R.id.spEstadoCiv);
             P.nCodEstadoCiv= Integer.valueOf(spData.getSelectedItem().toString().substring(spData.getSelectedItem().toString().length()-15).trim());
+            if (P.nCodEstadoCiv != 2) P.cApeCasado = "";
 
             spData = (Spinner)findViewById(R.id.spNivelEduc);
             P.cNivelEducac= spData.getSelectedItem().toString().substring(spData.getSelectedItem().toString().length()-15).trim();
@@ -688,6 +702,59 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
         });
     }
 
+    /** Servicio 143 (mismo armado que Consultaexperian2.RecuperaDatos): trae nombres y apellidos. */
+    private void ConsultaDatosServicio143(String cDoc){
+        inNegocio oIn = new inNegocio();
+        oIn.nSolicitud = 143;
+        oIn.sToken = "";
+        oIn.sCodUsu = G.sUser.trim();
+        oIn.cDoc = cDoc;
+
+        this.pd = ProgressDialog.show(this, "Procesando", "Consultando datos del cliente...", true, false);
+
+        Call<outNegocio> oCall = new RestService().getServiceNegocio().PostNegocio(oIn);
+        oCall.enqueue(new Callback<outNegocio>() {
+            @Override
+            public void onResponse(Call<outNegocio> call, retrofit2.Response<outNegocio> response) {
+                if (Persona.this.pd != null) Persona.this.pd.dismiss();
+                if (isFinishing()) return;
+
+                outNegocio oResp = response.body();
+                if (oResp != null && oResp.nResultado == 1
+                        && oResp.oBandejaExperian != null && oResp.oBandejaExperian.size() > 0) {
+                    clsExperian E = oResp.oBandejaExperian.get(0);
+                    LlenaYBloquea(R.id.TxtNom, E.cNombres);
+                    LlenaYBloquea(R.id.TxtApe, E.cApePat);
+                    LlenaYBloquea(R.id.txtApeMaterno, E.cApeMat);
+                } else {
+                    Toast.makeText(Persona.this, "No se encontraron datos, ingrese manualmente", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<outNegocio> call, Throwable t) {
+                if (Persona.this.pd != null) Persona.this.pd.dismiss();
+                if (isFinishing()) return;
+                if (t instanceof IOException) {
+                    Toast.makeText(Persona.this, "No hay conexion a Internet, ingrese los datos manualmente", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(Persona.this, String.valueOf(t.getMessage()), Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+
+    /** Llena el campo y lo bloquea solo si el servicio trajo dato; si no, queda libre para digitar. */
+    private void LlenaYBloquea(int id, String valor){
+        EditText txt = findViewById(id);
+        if (valor != null && valor.trim().length() > 0) {
+            txt.setText(valor.trim());
+            txt.setEnabled(false);
+        } else {
+            txt.setEnabled(true);
+        }
+    }
+
     public void CargaDataPersona(){
 
         List<ePersona> oPersona;
@@ -701,6 +768,17 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
             P = oPersona.get(0);
         }
         else{
+            String cDocBus = txtDocB.getText().toString().trim();
+            if (cDocBus.length() > 0) {
+                // No existe en el celular: se pasa a Nuevo Cliente y se consulta el servicio 143
+                LimpiaPantalla();               // también limpia TxtDoc
+                txtDocB.setText(cDocBus);       // se conserva el documento buscado
+                bNuevoCliente = true;
+                HabilitaPantalla(true);
+                ConsultaDatosServicio143(cDocBus);
+                return;
+            }
+
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setMessage("Persona No Existe")
                     .setTitle("Atención!!")
@@ -724,6 +802,12 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
 
         EditText TxtApe = (EditText)findViewById(R.id.TxtApe);
         TxtApe.setText(P.cApellidos);
+
+        EditText txtApeMaterno = (EditText)findViewById(R.id.txtApeMaterno);
+        txtApeMaterno.setText(P.cApeMaterno == null ? "" : P.cApeMaterno);
+
+        EditText txtApeCasado = (EditText)findViewById(R.id.txtApeCasado);
+        txtApeCasado.setText(P.cApeCasado == null ? "" : P.cApeCasado);
 
         EditText TxtFecNac = (EditText)findViewById(R.id.TxtFecNac);
         SimpleDateFormat F;
@@ -950,6 +1034,8 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
                     oPersona.cDoc = oNegResp.oPersonas.get(i).cDoc;
                     oPersona.dFechaNac = oNegResp.oPersonas.get(i).dFechaNac;
                     oPersona.cApellidos = oNegResp.oPersonas.get(i).cApellidos;
+                    oPersona.cApeMaterno = oNegResp.oPersonas.get(i).cApeMaterno;
+                    oPersona.cApeCasado = oNegResp.oPersonas.get(i).cApeCasado;
                     oPersona.cNombres = oNegResp.oPersonas.get(i).cNombres;
                     oPersona.nCodEstadoCiv = oNegResp.oPersonas.get(i).nCodEstadoCiv;
                     oPersona.cDocConyuge = oNegResp.oPersonas.get(i).cDocConyuge;
@@ -1089,6 +1175,26 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
             alert.show();
 
             TxtApe.requestFocus();
+            return  false;
+        }
+
+        EditText txtApeMaterno = (EditText)findViewById(R.id.txtApeMaterno);
+        if (txtApeMaterno.getText().toString().trim().length()== 0) {
+
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setMessage("Debe Ingresar el Apellido Materno")
+                    .setTitle("Atención!!")
+                    .setCancelable(false)
+                    .setNeutralButton("Aceptar",
+                            new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface dialog, int id) {
+                                    dialog.cancel();
+                                }
+                            });
+            AlertDialog alert = builder.create();
+            alert.show();
+
+            txtApeMaterno.requestFocus();
             return  false;
         }
 
@@ -1392,6 +1498,17 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
         EditText Texto = (EditText)findViewById(R.id.TxtApe);
         Texto.setEnabled(b);
 
+        Texto = (EditText)findViewById(R.id.txtApeMaterno);
+        Texto.setEnabled(b);
+
+        boolean bCasado = false;
+        if (spEstadoCiv.getSelectedItem() != null) {
+            String sEC = spEstadoCiv.getSelectedItem().toString();
+            bCasado = sEC.substring(sEC.length()-2).trim().compareTo("2")==0;
+        }
+        Texto = (EditText)findViewById(R.id.txtApeCasado);
+        Texto.setEnabled(b && bCasado);
+
         Texto = (EditText)findViewById(R.id.TxtNom);
         Texto.setEnabled(b);
 
@@ -1465,6 +1582,12 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
     public void LimpiaPantalla(){
 
         EditText Texto = (EditText)findViewById(R.id.TxtApe);
+        Texto.setText("");
+
+        Texto = (EditText)findViewById(R.id.txtApeMaterno);
+        Texto.setText("");
+
+        Texto = (EditText)findViewById(R.id.txtApeCasado);
         Texto.setText("");
 
         Texto = (EditText)findViewById(R.id.txtRef);

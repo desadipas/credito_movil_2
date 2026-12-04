@@ -22,4 +22,7 @@ public interface DatosTemporalFotosDAO {
     @Query("Delete from DatosTemporalFotos where cDoc=:psDoc")
     void DeleteDocumento(String psDoc);
 
+    @Query("Delete from DatosTemporalFotos")
+    void TruncateTable();
+
 }

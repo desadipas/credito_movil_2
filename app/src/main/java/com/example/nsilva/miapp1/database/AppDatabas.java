@@ -57,10 +57,19 @@ import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-@Database(entities = {eGestoresCobranza.class, eTarifarioMicroJuniorSemanal.class, eTarifarioMicroSemanal.class, eSBSHistDet.class, eSBSHist.class, eRecordcliente.class, eAprobacionimagenes.class, eAprobacion.class, eVerificacionCliente.class,  eVerificacionClienteImagenes.class,  eAmpliaciones.class, ePago.class, eCalendarioPago.class, eCatalogocodigos.class, eKardexpago.class, eUsuario.class, eUsuarioroles.class, ePersona.class, eNegocio.class, eNegocioImagenes.class, eZona.class, eSolicitud.class, eTarifarioAgencia.class, eNegocioConsumo.class, eVerificacion.class, eVerificacionFotos.class, eClientesInactivos.class, eCreditosXDesemb.class, eArticuloFamilia.class, eArticuloMarcas.class, eArticuloModelo.class, eTasacion.class, eTasacionimagenes.class, eDepositos.class, eTarifarioMicro.class, eTarifarioGrupal.class, ePagogrupalcabecera.class, ePagogrupalcabeceraDetalle.class, eProductosServ.class, eVerificacionReferencia.class, eVarnegocio.class, eNegocioRubros.class, eNegocioEntidades.class, eDatosTemporal.class, eDatosTemporalFotos.class, eGrupoComunal.class, eGrupoComunalSocio.class, eGrupoComunalCargo.class},version = 55, exportSchema = true)
+@Database(entities = {eGestoresCobranza.class, eTarifarioMicroJuniorSemanal.class, eTarifarioMicroSemanal.class, eSBSHistDet.class, eSBSHist.class, eRecordcliente.class, eAprobacionimagenes.class, eAprobacion.class, eVerificacionCliente.class,  eVerificacionClienteImagenes.class,  eAmpliaciones.class, ePago.class, eCalendarioPago.class, eCatalogocodigos.class, eKardexpago.class, eUsuario.class, eUsuarioroles.class, ePersona.class, eNegocio.class, eNegocioImagenes.class, eZona.class, eSolicitud.class, eTarifarioAgencia.class, eNegocioConsumo.class, eVerificacion.class, eVerificacionFotos.class, eClientesInactivos.class, eCreditosXDesemb.class, eArticuloFamilia.class, eArticuloMarcas.class, eArticuloModelo.class, eTasacion.class, eTasacionimagenes.class, eDepositos.class, eTarifarioMicro.class, eTarifarioGrupal.class, ePagogrupalcabecera.class, ePagogrupalcabeceraDetalle.class, eProductosServ.class, eVerificacionReferencia.class, eVarnegocio.class, eNegocioRubros.class, eNegocioEntidades.class, eDatosTemporal.class, eDatosTemporalFotos.class, eGrupoComunal.class, eGrupoComunalSocio.class, eGrupoComunalCargo.class},version = 56, exportSchema = true)
 public abstract class AppDatabas extends RoomDatabase {
 
     private static AppDatabas instance;
+
+    // Apellido materno y apellido de casado(a) en tabla_persona (conserva los datos locales)
+    static final Migration MIGRATION_55_56 = new Migration(55, 56) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE tabla_persona ADD COLUMN cApeMaterno TEXT");
+            database.execSQL("ALTER TABLE tabla_persona ADD COLUMN cApeCasado TEXT");
+        }
+    };
 
     // Grupos comunales offline: cabecera + socios + cargos (descargados en sincronizando)
     static final Migration MIGRATION_54_55 = new Migration(54, 55) {
@@ -150,7 +159,7 @@ public abstract class AppDatabas extends RoomDatabase {
             instance = Room.databaseBuilder(context.getApplicationContext(),AppDatabas.class,
                     "bd_Negocio")
                     .allowMainThreadQueries()
-                    .addMigrations(MIGRATION_51_52, MIGRATION_52_53, MIGRATION_54_55)
+                    .addMigrations(MIGRATION_51_52, MIGRATION_52_53, MIGRATION_54_55, MIGRATION_55_56)
                     .fallbackToDestructiveMigration()
                     .build();
         }

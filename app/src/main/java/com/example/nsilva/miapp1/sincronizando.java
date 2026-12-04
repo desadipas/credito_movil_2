@@ -615,6 +615,8 @@ public class sincronizando extends AppCompatActivity {
                 oPersona.cDoc = oNegResp.oPersonas.get(i).cDoc;
                 oPersona.dFechaNac = oNegResp.oPersonas.get(i).dFechaNac;
                 oPersona.cApellidos = oNegResp.oPersonas.get(i).cApellidos;
+                oPersona.cApeMaterno = oNegResp.oPersonas.get(i).cApeMaterno;
+                oPersona.cApeCasado = oNegResp.oPersonas.get(i).cApeCasado;
                 oPersona.cNombres = oNegResp.oPersonas.get(i).cNombres;
                 oPersona.nCodEstadoCiv = oNegResp.oPersonas.get(i).nCodEstadoCiv;
                 oPersona.cDocConyuge = oNegResp.oPersonas.get(i).cDocConyuge;

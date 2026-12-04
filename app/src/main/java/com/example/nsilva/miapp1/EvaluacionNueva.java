@@ -634,15 +634,14 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
 
                 }
 
-
-                if (bDatosTemporales) {
-                    CargaDatosTemporales(txtDoc.getText().toString().trim());
-                }
-
             }
         }
 
-
+        // Los datos temporales se cargan aunque la persona no esté en tabla_persona
+        // (la sincronización trunca tabla_persona, pero no DatosTemporal/DatosTemporalFotos)
+        if (bDatosTemporales) {
+            CargaDatosTemporales(txtDoc.getText().toString().trim());
+        }
 
     }
 

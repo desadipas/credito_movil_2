@@ -16,6 +16,10 @@ public class dSolPyme implements Serializable {
     public String cNombres;
     @SerializedName("cApellidos")
     public  String  cApellidos;
+    @SerializedName("cApeMaterno")
+    public  String  cApeMaterno;
+    @SerializedName("cApeCasado")
+    public  String  cApeCasado;
     @SerializedName("dFechaNac")
     public String dFechaNac;
     @SerializedName("cGenero")

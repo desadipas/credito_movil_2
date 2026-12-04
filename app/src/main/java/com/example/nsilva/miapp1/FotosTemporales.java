@@ -3,12 +3,18 @@ package com.example.nsilva.miapp1;
 import android.Manifest;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaScannerConnection;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.View;
@@ -36,6 +42,7 @@ import com.example.nsilva.miapp1.utils.Utilidades;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -50,6 +57,11 @@ public class FotosTemporales extends AppCompatActivity {
 
     private static final int REQUEST_IMAGE_CAPTURE = 1;
     private static final int REQUEST_CAMERA_PERMISSION = 100;
+    private static final int REQUEST_STORAGE_PERMISSION = 101;
+    private static final String ALBUM_GALERIA = "DatosTemporales";
+
+    // Foto que espera el permiso de almacenamiento (Android < 10) para descargarse
+    dFotos fotoPorDescargar;
     private static final int REQUEST_OBTENER_UBICACION = 2000;
     private static final int REQUEST_OBTENER_UBICACION_DOMI = 2001;
 
@@ -120,7 +132,12 @@ public class FotosTemporales extends AppCompatActivity {
 
     // Vuelve a pintar la lista; si se borra una foto desde la lista, hay cambios sin guardar
     private void RefrescaFotos() {
-        clsAdapterListaFotos adapter = new clsAdapterListaFotos(ListaFotos);
+        clsAdapterListaFotos adapter = new clsAdapterListaFotos(ListaFotos, new clsAdapterListaFotos.OnDescargarListener() {
+            @Override
+            public void onDescargar(dFotos foto) {
+                ConfirmaDescarga(foto);
+            }
+        });
         adapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
             @Override
             public void onItemRangeRemoved(int positionStart, int itemCount) {
@@ -304,7 +321,127 @@ public class FotosTemporales extends AppCompatActivity {
             } else {
                 Toast.makeText(this, "Se necesita el permiso de cámara para tomar fotos", Toast.LENGTH_LONG).show();
             }
+        } else if (requestCode == REQUEST_STORAGE_PERMISSION) {
+            dFotos F = fotoPorDescargar;
+            fotoPorDescargar = null;
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                if (F != null) DescargaFotoGaleria(F);
+            } else {
+                Toast.makeText(this, "Se necesita el permiso de almacenamiento para descargar la foto", Toast.LENGTH_LONG).show();
+            }
         }
+    }
+
+    // ---------------------------------------------------------------- Descargar foto a la galería
+
+    private void ConfirmaDescarga(final dFotos F) {
+        String cTipo = F.cTipo == null ? "" : F.cTipo.trim();
+        new AlertDialog.Builder(this)
+                .setTitle("Descargar foto")
+                .setMessage("¿Desea descargar la foto" + (cTipo.isEmpty() ? "" : " '" + cTipo + "'") + " a la galería del celular?")
+                .setPositiveButton("Si", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        DescargaFotoGaleria(F);
+                    }
+                })
+                .setNegativeButton("No", null)
+                .show();
+    }
+
+    private void DescargaFotoGaleria(dFotos F) {
+        // Android < 10 necesita permiso de escritura en el almacenamiento público
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                != PackageManager.PERMISSION_GRANTED) {
+            fotoPorDescargar = F;
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQUEST_STORAGE_PERMISSION);
+            return;
+        }
+
+        try {
+            // Preferir el archivo original (resolución completa con sello de fecha); si no existe, el Base64 guardado
+            Bitmap bmp = null;
+            if (F.cRutaFoto != null && new File(F.cRutaFoto).exists()) {
+                bmp = BitmapFactory.decodeFile(F.cRutaFoto);
+            }
+            if (bmp == null && F.uploadBuffer != null) {
+                bmp = Utilidades.StringToBitMap(F.uploadBuffer);
+            }
+            if (bmp == null) {
+                muestraAviso("No se pudo leer la foto");
+                return;
+            }
+
+            String cDoc = txtdoctemp.getText().toString().trim();
+            String cTipo = F.cTipo == null ? "" : F.cTipo.trim().replaceAll("[^A-Za-z0-9]+", "_");
+            String cNombre = "Temporal_" + (cDoc.isEmpty() ? "" : cDoc + "_") + (cTipo.isEmpty() ? "" : cTipo + "_")
+                    + new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(new Date()) + ".jpg";
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ContentResolver resolver = getContentResolver();
+                ContentValues values = new ContentValues();
+                values.put(MediaStore.Images.Media.DISPLAY_NAME, cNombre);
+                values.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+                values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/" + ALBUM_GALERIA);
+                values.put(MediaStore.Images.Media.IS_PENDING, 1);
+                Uri uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+                if (uri == null) throw new Exception("No se pudo crear el archivo en la galería");
+                OutputStream os = resolver.openOutputStream(uri);
+                if (os == null) throw new Exception("No se pudo escribir en la galería");
+                try {
+                    bmp.compress(Bitmap.CompressFormat.JPEG, 95, os);
+                } finally {
+                    os.close();
+                }
+                values.clear();
+                values.put(MediaStore.Images.Media.IS_PENDING, 0);
+                resolver.update(uri, values, null, null);
+            } else {
+                File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), ALBUM_GALERIA);
+                if (!dir.exists() && !dir.mkdirs()) throw new Exception("No se pudo crear la carpeta " + dir.getAbsolutePath());
+                File file = new File(dir, cNombre);
+                FileOutputStream fos = new FileOutputStream(file);
+                try {
+                    bmp.compress(Bitmap.CompressFormat.JPEG, 95, fos);
+                } finally {
+                    fos.close();
+                }
+                MediaScannerConnection.scanFile(this, new String[]{file.getAbsolutePath()}, new String[]{"image/jpeg"}, null);
+            }
+
+            Toast.makeText(this, "Foto descargada en Galería > Pictures/" + ALBUM_GALERIA, Toast.LENGTH_LONG).show();
+        } catch (Exception e) {
+            muestraAviso("No se pudo descargar la foto: " + e.getMessage());
+        }
+    }
+
+    // ---------------------------------------------------------------- Eliminar temporales
+
+    public void EliminarTemporales(View view) {
+        new AlertDialog.Builder(this)
+                .setTitle("Atención!!")
+                .setMessage("Se eliminarán TODOS los datos temporales (fotos y coordenadas) de todos los documentos. ¿Desea continuar?")
+                .setPositiveButton("Si", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        try {
+                            appDatabase.runInTransaction(new Runnable() {
+                                @Override
+                                public void run() {
+                                    appDatabase.GetDatosTemporalFotosDAO().TruncateTable();
+                                    appDatabase.GetDatosTemporalDAO().TruncateTable();
+                                }
+                            });
+                        } catch (Exception e) {
+                            muestraAviso("No se pudo eliminar: " + e.getMessage());
+                            return;
+                        }
+                        Limpia();
+                        Toast.makeText(FotosTemporales.this, "Datos temporales eliminados", Toast.LENGTH_LONG).show();
+                    }
+                })
+                .setNegativeButton("No", null)
+                .show();
     }
 
     private void ProcesaFotoCapturada() throws Exception {

@@ -71,6 +71,8 @@ public class EnvioPersonaNegocio {
             ePersona p = P.get(0);
             T.cNombres = p.cNombres;
             T.cApellidos = p.cApellidos;
+            T.cApeMaterno = p.cApeMaterno == null ? "" : p.cApeMaterno;
+            T.cApeCasado = p.cApeCasado == null ? "" : p.cApeCasado;
             T.dFechaNac = p.dFechaNac == null ? "" : F.format(p.dFechaNac);
             T.cGenero = p.cCodGenero;
             T.cDireccionDom = p.cDirecDom;

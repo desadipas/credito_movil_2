@@ -23,22 +23,35 @@ public class clsAdapterListaFotos extends RecyclerView.Adapter<clsAdapterListaFo
 
         ImageView imgfoto;
         ImageButton cmddel;
+        ImageButton cmddescargar;
         TextView lbltipofoto;
 
         public ViewHolder(View v) {
             super(v);
             imgfoto = (ImageView) v.findViewById(R.id.imgfoto);
             cmddel = (ImageButton) v.findViewById(R.id.cmddel);
+            cmddescargar = (ImageButton) v.findViewById(R.id.cmddescargar);
             lbltipofoto=(TextView) v.findViewById(R.id.lbltipofoto);
         }
 
     }
 
+    /** Opción de descargar la foto (solo pantallas que lo pasen, p. ej. FotosTemporales). */
+    public interface OnDescargarListener {
+        void onDescargar(dFotos foto);
+    }
+
+    private OnDescargarListener descargarListener;
 
     public clsAdapterListaFotos(ArrayList<dFotos> results) {
 
         searchArrayList = results;
 
+    }
+
+    public clsAdapterListaFotos(ArrayList<dFotos> results, OnDescargarListener listener) {
+        searchArrayList = results;
+        descargarListener = listener;
     }
 
     @Override
@@ -66,6 +79,20 @@ public class clsAdapterListaFotos extends RecyclerView.Adapter<clsAdapterListaFo
                 v.getContext().startActivity(intent);
             }
         });
+        if (descargarListener != null) {
+            holder.cmddescargar.setVisibility(View.VISIBLE);
+            holder.cmddescargar.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    int pos = holder.getAdapterPosition();
+                    if (pos == RecyclerView.NO_POSITION) return;
+                    descargarListener.onDescargar(searchArrayList.get(pos));
+                }
+            });
+        } else {
+            holder.cmddescargar.setVisibility(View.GONE);
+            holder.cmddescargar.setOnClickListener(null);
+        }
         holder.cmddel.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

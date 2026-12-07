@@ -814,6 +814,10 @@ public class Persona extends AppCompatActivity implements AdapterView.OnItemSele
         F= new SimpleDateFormat("dd/MM/yyyy");
         TxtFecNac.setText(F.format(P.dFechaNac));
 
+        if ( P.cApePaterno.trim().length() > 0 ) {
+            TxtApe.setText( P.cApePaterno == null ? "" : P.cApePaterno );
+        }
+
         Spinner spGenero = (Spinner)findViewById(R.id.spGenero);
         Integer i;
         if (P.cCodGenero.trim().length()>0) {

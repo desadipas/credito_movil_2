@@ -129,4 +129,6 @@ public class ePersona {
     @ColumnInfo(name = "nTipoDocConyuge")
     public int nTipoDocConyuge=3;
 
+    @ColumnInfo(name = "cApePaterno")
+    public String cApePaterno="";
 }

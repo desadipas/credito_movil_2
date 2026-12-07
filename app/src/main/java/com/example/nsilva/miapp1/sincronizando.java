@@ -635,7 +635,7 @@ public class sincronizando extends AppCompatActivity {
                 oPersona.cCategoria = oNegResp.oPersonas.get(i).cCategoria;
                 oPersona.cNroCtaCCI = oNegResp.oPersonas.get(i).cNroCtaAhoCCI;
                 oPersona.nCodBanco = oNegResp.oPersonas.get(i).ncodBanco;
-
+                oPersona.cApePaterno = oNegResp.oPersonas.get(i).cApePaterno;
 
                 appDatabase.GetPersonaDAO().insert(oPersona);
 

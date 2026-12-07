@@ -92,5 +92,8 @@ public class dPersona  implements Serializable {
     @ColumnInfo(name = "nTipoDocConyuge")
     public int nTipoDocConyuge=3;
 
+    @SerializedName("cApePaterno")
+    public String cApePaterno;
+
 
 }

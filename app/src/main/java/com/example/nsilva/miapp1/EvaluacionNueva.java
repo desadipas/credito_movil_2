@@ -218,6 +218,11 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
     private static final int REQUEST_IMAGE_CAPTURE = 1;
     private static final String KEY_PHOTO_PATH = "photo_path";
     private static final int REQUEST_CAMERA_PERMISSION = 100;
+    // Tope de imágenes por tipo de foto (cbotipofoto)
+    private static final int MAX_FOTOS_POR_TIPO = 15;
+    // Resolución y calidad con que se guarda/envía cada foto (EnviaNegocioOnline)
+    private static final int FOTO_LADO_MAX = 800;
+    private static final int FOTO_CALIDAD_JPEG = 60;
 
     public void ValidaUsuario(){
         //Validar online en caso el usuario ya no exista eliminar todas las tablas
@@ -2515,6 +2520,58 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
         return rotarBitmap(uri, BitmapFactory.decodeFile(uri, bmOptions));
     }
 
+    // Cuenta las fotos de ListaFotos que pertenecen al tipo indicado
+    private int contarFotosPorTipo(String cCodTipo) {
+        int n = 0;
+        if (ListaFotos == null || cCodTipo == null) return 0;
+        for (dFotos f : ListaFotos) {
+            if (f.cCodTipo != null && f.cCodTipo.trim().equals(cCodTipo.trim())) n++;
+        }
+        return n;
+    }
+
+    // Devuelve true (y muestra un Toast) si el tipo seleccionado ya llegó al tope de imágenes
+    private boolean tipoFotoExcedido() {
+        if (cbotipofoto.getSelectedItem() == null) return false;
+        String item = cbotipofoto.getSelectedItem().toString();
+        if (item.length() < 15) return false;
+        String cTipo = item.substring(0, item.length() - 15).trim();
+        String cCod = item.substring(item.length() - 15).trim();
+        if (contarFotosPorTipo(cCod) >= MAX_FOTOS_POR_TIPO) {
+            Toast.makeText(EvaluacionNueva.this,
+                    "Se excedió el máximo de " + MAX_FOTOS_POR_TIPO + " imágenes para el tipo " + cTipo,
+                    Toast.LENGTH_SHORT).show();
+            return true;
+        }
+        return false;
+    }
+
+    // Decodifica la foto ya reducida (lado mayor = ladoMax), corrigiendo la orientación EXIF
+    private Bitmap decodificarReducido(String ruta, int ladoMax) {
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(ruta, bounds);
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
+
+        int ladoOriginal = Math.max(bounds.outWidth, bounds.outHeight);
+        BitmapFactory.Options opts = new BitmapFactory.Options();
+        opts.inSampleSize = getPowerOfTwoForSampleRatio((double) ladoOriginal / ladoMax);
+        Bitmap bmp = BitmapFactory.decodeFile(ruta, opts);
+        if (bmp == null) return null;
+
+        float escala = Math.min(1f, (float) ladoMax / Math.max(bmp.getWidth(), bmp.getHeight()));
+        if (escala < 1f) {
+            Bitmap reducido = Bitmap.createScaledBitmap(bmp,
+                    Math.round(bmp.getWidth() * escala),
+                    Math.round(bmp.getHeight() * escala), true);
+            if (reducido != bmp) bmp.recycle();
+            bmp = reducido;
+        }
+        Bitmap rotado = rotarBitmap(ruta, bmp);
+        if (rotado != bmp) bmp.recycle();
+        return rotado;
+    }
+
     private Bitmap estamparFechaHora(Bitmap origen) {
         return com.example.nsilva.miapp1.utils.Utilidades.estamparFechaHora(origen);
     }
@@ -2525,6 +2582,7 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
             Toast.makeText(EvaluacionNueva.this, "Debe Seleccionar un tipo de foto", Toast.LENGTH_SHORT).show();
             return;
         }
+        if (tipoFotoExcedido()) return;
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                 != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this,
@@ -2646,55 +2704,31 @@ public class EvaluacionNueva extends BaseActivity implements AdapterView.OnItemS
                 if (requestCode == 1) {
                     //if (data.getClipData() == null) {
 
-                        String selectedPath=selectedImage.getPath();
-                        Bitmap bmp = escalarBitmap(mDirAbsoluto,4);
+                        // Respaldo: el tipo pudo cambiar mientras la cámara estaba abierta
+                        if (tipoFotoExcedido()) return;
 
-                        bmp = escalarBitmap(mDirAbsoluto,16);
-
-                        InputStream imageStream = null;
-                        try {
-                            imageStream = getContentResolver().openInputStream(
-                                    selectedImage);
-                        } catch (FileNotFoundException e) {
-                            e.printStackTrace();
+                        // Decodificar una sola vez ya reducida (lado mayor = FOTO_LADO_MAX) y con orientación corregida
+                        Bitmap bmp = decodificarReducido(mDirAbsoluto, FOTO_LADO_MAX);
+                        if (bmp == null) {
+                            Toast.makeText(EvaluacionNueva.this, "No se pudo leer la foto", Toast.LENGTH_SHORT).show();
+                            return;
                         }
 
-                        bmp = BitmapFactory.decodeStream(imageStream);
-
-                        //bmp = Bitmap.createScaledBitmap(bmp, THUMBNAIL_SIZE, THUMBNAIL_SIZE_2, false);
-                        bmp = escalarBitmap(mDirAbsoluto,1);
-
-                        // Sello de fecha y hora: en la imagen que se envía y en el .jpg guardado
+                        // Sello de fecha y hora sobre la imagen reducida
                         bmp = estamparFechaHora(bmp);
+
+                        // Comprimir una sola vez: los mismos bytes se guardan en el .jpg y se envían
+                        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                        bmp.compress(Bitmap.CompressFormat.JPEG, FOTO_CALIDAD_JPEG, baos);
+                        bmp.recycle();
+                        byte[] bytes = baos.toByteArray();
                         try {
                             FileOutputStream fos = new FileOutputStream(mDirAbsoluto);
-                            bmp.compress(Bitmap.CompressFormat.JPEG, 90, fos);
+                            fos.write(bytes);
                             fos.close();
                         } catch (Exception ex) {
                             ex.printStackTrace();
                         }
-
-                        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                        /*
-                        bmp.compress(Bitmap.CompressFormat.JPEG, 10, baos);
-                        Bitmap resized = ThumbnailUtils.extractThumbnail(bmp, THUMBNAIL_SIZE, THUMBNAIL_SIZE_2);
-                        bmp.recycle();
-                        byte bitmapBytes[] = baos.toByteArray();
-
-                        String uploadBuffer = Base64.encodeToString(bitmapBytes,Base64.DEFAULT);
-                        */
-
-                        // Reducir manteniendo proporción (lado mayor = 1200 px) y comprimir con buena calidad
-                        int ladoMax = 1200;
-                        float escala = Math.min(1f, (float) ladoMax / Math.max(bmp.getWidth(), bmp.getHeight()));
-                        Bitmap reducido = Bitmap.createScaledBitmap(
-                                bmp,
-                                Math.round(bmp.getWidth() * escala),
-                                Math.round(bmp.getHeight() * escala),
-                                true);
-
-                        reducido.compress(Bitmap.CompressFormat.JPEG, 85, baos);
-                        byte[] bytes = baos.toByteArray();
                         String uploadBuffer =  Base64.encodeToString(bytes, Base64.NO_WRAP);
 
                         Bitmap bmpTempo;
